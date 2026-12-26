@@ -174,17 +174,22 @@
 
     <!-- Selected Island Stage Panel -->
     <div id="islandPanelVocab" class="rounded-2xl p-4 bg-gradient-to-b from-sky-950/70 to-slate-900/95 border-2 border-sky-500/50 shadow-xl">
-      <div class="flex items-center justify-between mb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
           <span class="text-2xl">🏝️</span>
           <div>
-            <h3 class="text-lg font-black text-sky-300">單字島 — 森林與城堡</h3>
-            <p class="text-xs text-slate-400">史萊姆、哥布林與暗黑魔龍王駐守</p>
+            <h3 class="text-lg font-black text-sky-300">單字島 — 雙魔域拼字冒險</h3>
+            <p class="text-xs text-slate-400">史萊姆、哥布林與暗黑魔龍王駐守 · 點選候選字母拼字</p>
           </div>
         </div>
-        <span class="px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">拼字冒險</span>
+        <div class="flex items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-700">
+          <button id="tabVocabReading" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white font-extrabold text-xs transition">📖 reading 魔域</button>
+          <button id="tabVocabListening" type="button" class="px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-300 font-extrabold text-xs transition">🎧 listening 魔域</button>
+        </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+
+      <!-- reading 魔域 (Original Units 1-7) -->
+      <div id="vocabRealmReading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
         <button type="button" data-island="vocab" data-unit="unit1" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/40 hover:border-yellow-400 transition">
           <div class="font-extrabold text-sm text-yellow-200">Unit 1 蜂巢冒險</div>
           <div class="text-[11px] text-yellow-300 font-semibold mt-0.5">#1–#10 · 7 怪 + 魔王</div>
@@ -214,8 +219,64 @@
           <div class="text-[11px] text-rose-300 font-semibold mt-0.5">#61–#70 · 7 怪 + 魔王</div>
         </button>
         <button type="button" data-island="vocab" data-unit="all" class="stage-start-btn sm:col-span-2 lg:col-span-2 text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600 hover:border-slate-400 transition">
-          <div class="font-extrabold text-sm text-slate-100">🌟 單字島全挑戰</div>
+          <div class="font-extrabold text-sm text-slate-100">🌟 reading 魔域全挑戰</div>
           <div class="text-[11px] text-slate-400 mt-0.5">全部 Unit 1–7 共 70 字（魔王連對 5 題）</div>
+        </button>
+      </div>
+
+      <!-- listening 魔域 (Building Skills for Listening 1 Vocabulary Units 1-12) -->
+      <div id="vocabRealmListening" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-1">
+        <button type="button" data-island="vocab" data-unit="lv_u1" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-teal-500/40 hover:border-teal-400 transition">
+          <div class="font-extrabold text-sm text-teal-200">Unit 1 教室與文具</div>
+          <div class="text-[11px] text-teal-300/90 font-semibold mt-0.5">#1–#6 · desk, book, ruler...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u2" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-teal-500/40 hover:border-teal-400 transition">
+          <div class="font-extrabold text-sm text-teal-200">Unit 2 每日作息</div>
+          <div class="text-[11px] text-teal-300/90 font-semibold mt-0.5">#7–#12 · brush, go to bed...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u3" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-teal-500/40 hover:border-teal-400 transition">
+          <div class="font-extrabold text-sm text-teal-200">Unit 3 我們一家人</div>
+          <div class="text-[11px] text-teal-300/90 font-semibold mt-0.5">#13–#18 · parents, brother...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u4" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-teal-500/40 hover:border-teal-400 transition">
+          <div class="font-extrabold text-sm text-teal-200">Unit 4 學校科目</div>
+          <div class="text-[11px] text-teal-300/90 font-semibold mt-0.5">#19–#24 · study, science...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u5" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/40 hover:border-emerald-400 transition">
+          <div class="font-extrabold text-sm text-emerald-200">Unit 5 農場生活</div>
+          <div class="text-[11px] text-emerald-300/90 font-semibold mt-0.5">#25–#30 · animal, run, ride...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u6" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/40 hover:border-emerald-400 transition">
+          <div class="font-extrabold text-sm text-emerald-200">Unit 6 美味餐點</div>
+          <div class="text-[11px] text-emerald-300/90 font-semibold mt-0.5">#31–#36 · plate, delicious...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u7" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/40 hover:border-emerald-400 transition">
+          <div class="font-extrabold text-sm text-emerald-200">Unit 7 逛街購物</div>
+          <div class="text-[11px] text-emerald-300/90 font-semibold mt-0.5">#37–#42 · clothing store, buy...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u8" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/40 hover:border-emerald-400 transition">
+          <div class="font-extrabold text-sm text-emerald-200">Unit 8 戶外週末</div>
+          <div class="text-[11px] text-emerald-300/90 font-semibold mt-0.5">#43–#48 · river, fishing...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u9" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/40 hover:border-cyan-400 transition">
+          <div class="font-extrabold text-sm text-cyan-200">Unit 9 運動競賽</div>
+          <div class="text-[11px] text-cyan-300/90 font-semibold mt-0.5">#49–#54 · team, score, win...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u10" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/40 hover:border-cyan-400 transition">
+          <div class="font-extrabold text-sm text-cyan-200">Unit 10 生日派對</div>
+          <div class="text-[11px] text-cyan-300/90 font-semibold mt-0.5">#55–#60 · present, invitation...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u11" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/40 hover:border-cyan-400 transition">
+          <div class="font-extrabold text-sm text-cyan-200">Unit 11 天氣變化</div>
+          <div class="text-[11px] text-cyan-300/90 font-semibold mt-0.5">#61–#66 · cloudy, lightning...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_u12" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/40 hover:border-cyan-400 transition">
+          <div class="font-extrabold text-sm text-cyan-200">Unit 12 假期旅行</div>
+          <div class="text-[11px] text-cyan-300/90 font-semibold mt-0.5">#67–#72 · airplane, surf...</div>
+        </button>
+        <button type="button" data-island="vocab" data-unit="lv_all" class="stage-start-btn sm:col-span-2 lg:col-span-3 text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-300 transition">
+          <div class="font-extrabold text-sm text-emerald-100">🌟 listening 魔域全挑戰</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">全部 Unit 1–12 共 72 字（魔王連對 5 題）</div>
         </button>
       </div>
     </div>
@@ -609,6 +670,93 @@
         { id: 68, unit: 'unit7', unitLabel: 'Unit 7 #68', word: 'fast', zh: '快地' },
         { id: 69, unit: 'unit7', unitLabel: 'Unit 7 #69', word: 'first', zh: '第一的' },
         { id: 70, unit: 'unit7', unitLabel: 'Unit 7 #70', word: 'win', zh: '贏' }
+      ];
+
+      const LISTENING_VOCAB_LIST = [
+        // Unit 1 (#1-#6)
+        { id: 'lv_1', unit: 'lv_u1', unitLabel: 'Listening 魔域 U1 #1', word: 'desk', zh: '書桌' },
+        { id: 'lv_2', unit: 'lv_u1', unitLabel: 'Listening 魔域 U1 #2', word: 'book', zh: '書' },
+        { id: 'lv_3', unit: 'lv_u1', unitLabel: 'Listening 魔域 U1 #3', word: 'ruler', zh: '尺' },
+        { id: 'lv_4', unit: 'lv_u1', unitLabel: 'Listening 魔域 U1 #4', word: 'classroom', zh: '教室' },
+        { id: 'lv_5', unit: 'lv_u1', unitLabel: 'Listening 魔域 U1 #5', word: 'calendar', zh: '日曆' },
+        { id: 'lv_6', unit: 'lv_u1', unitLabel: 'Listening 魔域 U1 #6', word: 'glasses', zh: '眼鏡' },
+        // Unit 2 (#7-#12)
+        { id: 'lv_7', unit: 'lv_u2', unitLabel: 'Listening 魔域 U2 #7', word: 'brush', zh: '刷' },
+        { id: 'lv_8', unit: 'lv_u2', unitLabel: 'Listening 魔域 U2 #8', word: 'go to bed', zh: '上床睡覺' },
+        { id: 'lv_9', unit: 'lv_u2', unitLabel: 'Listening 魔域 U2 #9', word: 'pajamas', zh: '睡衣' },
+        { id: 'lv_10', unit: 'lv_u2', unitLabel: 'Listening 魔域 U2 #10', word: 'wake up', zh: '起床' },
+        { id: 'lv_11', unit: 'lv_u2', unitLabel: 'Listening 魔域 U2 #11', word: 'walk to school', zh: '走路上學' },
+        { id: 'lv_12', unit: 'lv_u2', unitLabel: 'Listening 魔域 U2 #12', word: 'get dressed', zh: '穿衣服' },
+        // Unit 3 (#13-#18)
+        { id: 'lv_13', unit: 'lv_u3', unitLabel: 'Listening 魔域 U3 #13', word: 'parents', zh: '父母' },
+        { id: 'lv_14', unit: 'lv_u3', unitLabel: 'Listening 魔域 U3 #14', word: 'brother', zh: '哥哥、弟弟' },
+        { id: 'lv_15', unit: 'lv_u3', unitLabel: 'Listening 魔域 U3 #15', word: 'family', zh: '家庭' },
+        { id: 'lv_16', unit: 'lv_u3', unitLabel: 'Listening 魔域 U3 #16', word: 'grandmother', zh: '祖母' },
+        { id: 'lv_17', unit: 'lv_u3', unitLabel: 'Listening 魔域 U3 #17', word: 'baby', zh: '嬰兒' },
+        { id: 'lv_18', unit: 'lv_u3', unitLabel: 'Listening 魔域 U3 #18', word: 'sister', zh: '姊姊、妹妹' },
+        // Unit 4 (#19-#24)
+        { id: 'lv_19', unit: 'lv_u4', unitLabel: 'Listening 魔域 U4 #19', word: 'study', zh: '學習' },
+        { id: 'lv_20', unit: 'lv_u4', unitLabel: 'Listening 魔域 U4 #20', word: 'science', zh: '科學' },
+        { id: 'lv_21', unit: 'lv_u4', unitLabel: 'Listening 魔域 U4 #21', word: 'interesting', zh: '有趣的' },
+        { id: 'lv_22', unit: 'lv_u4', unitLabel: 'Listening 魔域 U4 #22', word: 'schedule', zh: '時間表' },
+        { id: 'lv_23', unit: 'lv_u4', unitLabel: 'Listening 魔域 U4 #23', word: 'math', zh: '數學' },
+        { id: 'lv_24', unit: 'lv_u4', unitLabel: 'Listening 魔域 U4 #24', word: 'history', zh: '歷史' },
+        // Unit 5 (#25-#30)
+        { id: 'lv_25', unit: 'lv_u5', unitLabel: 'Listening 魔域 U5 #25', word: 'animal', zh: '動物' },
+        { id: 'lv_26', unit: 'lv_u5', unitLabel: 'Listening 魔域 U5 #26', word: 'run', zh: '跑' },
+        { id: 'lv_27', unit: 'lv_u5', unitLabel: 'Listening 魔域 U5 #27', word: 'ride', zh: '騎' },
+        { id: 'lv_28', unit: 'lv_u5', unitLabel: 'Listening 魔域 U5 #28', word: 'sleep', zh: '睡覺' },
+        { id: 'lv_29', unit: 'lv_u5', unitLabel: 'Listening 魔域 U5 #29', word: 'farmer', zh: '農夫' },
+        { id: 'lv_30', unit: 'lv_u5', unitLabel: 'Listening 魔域 U5 #30', word: 'drive', zh: '開車' },
+        // Unit 6 (#31-#36)
+        { id: 'lv_31', unit: 'lv_u6', unitLabel: 'Listening 魔域 U6 #31', word: 'plate', zh: '盤子' },
+        { id: 'lv_32', unit: 'lv_u6', unitLabel: 'Listening 魔域 U6 #32', word: 'delicious', zh: '美味的' },
+        { id: 'lv_33', unit: 'lv_u6', unitLabel: 'Listening 魔域 U6 #33', word: 'soup', zh: '湯' },
+        { id: 'lv_34', unit: 'lv_u6', unitLabel: 'Listening 魔域 U6 #34', word: 'dessert', zh: '甜點' },
+        { id: 'lv_35', unit: 'lv_u6', unitLabel: 'Listening 魔域 U6 #35', word: 'salad', zh: '沙拉' },
+        { id: 'lv_36', unit: 'lv_u6', unitLabel: 'Listening 魔域 U6 #36', word: 'drink', zh: '喝' },
+        // Unit 7 (#37-#42)
+        { id: 'lv_37', unit: 'lv_u7', unitLabel: 'Listening 魔域 U7 #37', word: 'clothing store', zh: '服裝店' },
+        { id: 'lv_38', unit: 'lv_u7', unitLabel: 'Listening 魔域 U7 #38', word: 'buy', zh: '買' },
+        { id: 'lv_39', unit: 'lv_u7', unitLabel: 'Listening 魔域 U7 #39', word: 'shoe store', zh: '鞋店' },
+        { id: 'lv_40', unit: 'lv_u7', unitLabel: 'Listening 魔域 U7 #40', word: 'food court', zh: '美食廣場' },
+        { id: 'lv_41', unit: 'lv_u7', unitLabel: 'Listening 魔域 U7 #41', word: 'money', zh: '錢' },
+        { id: 'lv_42', unit: 'lv_u7', unitLabel: 'Listening 魔域 U7 #42', word: 'bookstore', zh: '書店' },
+        // Unit 8 (#43-#48)
+        { id: 'lv_43', unit: 'lv_u8', unitLabel: 'Listening 魔域 U8 #43', word: 'river', zh: '河流' },
+        { id: 'lv_44', unit: 'lv_u8', unitLabel: 'Listening 魔域 U8 #44', word: 'fishing', zh: '釣魚' },
+        { id: 'lv_45', unit: 'lv_u8', unitLabel: 'Listening 魔域 U8 #45', word: 'bicycle', zh: '腳踏車' },
+        { id: 'lv_46', unit: 'lv_u8', unitLabel: 'Listening 魔域 U8 #46', word: 'mountain', zh: '山' },
+        { id: 'lv_47', unit: 'lv_u8', unitLabel: 'Listening 魔域 U8 #47', word: 'skiing', zh: '滑雪' },
+        { id: 'lv_48', unit: 'lv_u8', unitLabel: 'Listening 魔域 U8 #48', word: 'hiking', zh: '健行' },
+        // Unit 9 (#49-#54)
+        { id: 'lv_49', unit: 'lv_u9', unitLabel: 'Listening 魔域 U9 #49', word: 'team', zh: '團隊' },
+        { id: 'lv_50', unit: 'lv_u9', unitLabel: 'Listening 魔域 U9 #50', word: 'score', zh: '分數' },
+        { id: 'lv_51', unit: 'lv_u9', unitLabel: 'Listening 魔域 U9 #51', word: 'win', zh: '贏' },
+        { id: 'lv_52', unit: 'lv_u9', unitLabel: 'Listening 魔域 U9 #52', word: 'basketball', zh: '籃球' },
+        { id: 'lv_53', unit: 'lv_u9', unitLabel: 'Listening 魔域 U9 #53', word: 'lose', zh: '輸' },
+        { id: 'lv_54', unit: 'lv_u9', unitLabel: 'Listening 魔域 U9 #54', word: 'tired', zh: '疲累的' },
+        // Unit 10 (#55-#60)
+        { id: 'lv_55', unit: 'lv_u10', unitLabel: 'Listening 魔域 U10 #55', word: 'present', zh: '禮物' },
+        { id: 'lv_56', unit: 'lv_u10', unitLabel: 'Listening 魔域 U10 #56', word: 'invitation', zh: '邀請' },
+        { id: 'lv_57', unit: 'lv_u10', unitLabel: 'Listening 魔域 U10 #57', word: 'costume', zh: '服裝' },
+        { id: 'lv_58', unit: 'lv_u10', unitLabel: 'Listening 魔域 U10 #58', word: 'party', zh: '派對' },
+        { id: 'lv_59', unit: 'lv_u10', unitLabel: 'Listening 魔域 U10 #59', word: 'decorate', zh: '裝飾' },
+        { id: 'lv_60', unit: 'lv_u10', unitLabel: 'Listening 魔域 U10 #60', word: 'birthday cake', zh: '生日蛋糕' },
+        // Unit 11 (#61-#66)
+        { id: 'lv_61', unit: 'lv_u11', unitLabel: 'Listening 魔域 U11 #61', word: 'cloudy', zh: '多雲的' },
+        { id: 'lv_62', unit: 'lv_u11', unitLabel: 'Listening 魔域 U11 #62', word: 'lightning', zh: '閃電' },
+        { id: 'lv_63', unit: 'lv_u11', unitLabel: 'Listening 魔域 U11 #63', word: 'fine', zh: '很好的' },
+        { id: 'lv_64', unit: 'lv_u11', unitLabel: 'Listening 魔域 U11 #64', word: 'rain', zh: '下雨' },
+        { id: 'lv_65', unit: 'lv_u11', unitLabel: 'Listening 魔域 U11 #65', word: 'sunny', zh: '晴天的' },
+        { id: 'lv_66', unit: 'lv_u11', unitLabel: 'Listening 魔域 U11 #66', word: 'thunder', zh: '雷聲' },
+        // Unit 12 (#67-#72)
+        { id: 'lv_67', unit: 'lv_u12', unitLabel: 'Listening 魔域 U12 #67', word: 'airplane', zh: '飛機' },
+        { id: 'lv_68', unit: 'lv_u12', unitLabel: 'Listening 魔域 U12 #68', word: 'surf', zh: '衝浪' },
+        { id: 'lv_69', unit: 'lv_u12', unitLabel: 'Listening 魔域 U12 #69', word: 'hotel', zh: '旅館' },
+        { id: 'lv_70', unit: 'lv_u12', unitLabel: 'Listening 魔域 U12 #70', word: 'vacation', zh: '假期' },
+        { id: 'lv_71', unit: 'lv_u12', unitLabel: 'Listening 魔域 U12 #71', word: 'sledding', zh: '滑雪橇' },
+        { id: 'lv_72', unit: 'lv_u12', unitLabel: 'Listening 魔域 U12 #72', word: 'paint', zh: '畫' }
       ];
 
       // Grammar Island: Lesson 5 Singular and Plural Nouns (from uploaded textbook & workbook)
@@ -1550,12 +1698,16 @@
           pool = [...bank].sort(() => Math.random() - 0.5).slice(0, maxPick);
           state.bossRequiredHits = 3;
         } else {
-          if (['unit1', 'unit2', 'unit3', 'unit4', 'unit5', 'unit6', 'unit7'].includes(unitKey)) {
+          if (unitKey === 'lv_all') {
+            pool = [...LISTENING_VOCAB_LIST];
+          } else if (unitKey.startsWith('lv_u')) {
+            pool = LISTENING_VOCAB_LIST.filter(w => w.unit === unitKey);
+          } else if (['unit1', 'unit2', 'unit3', 'unit4', 'unit5', 'unit6', 'unit7'].includes(unitKey)) {
             pool = VOCAB_LIST.filter(w => w.unit === unitKey);
           } else {
             pool = [...VOCAB_LIST];
           }
-          state.bossRequiredHits = unitKey === 'all' ? 5 : 3;
+          state.bossRequiredHits = (unitKey === 'all' || unitKey === 'lv_all') ? 5 : 3;
         }
 
         state.unitPool = [...pool];
@@ -1731,7 +1883,7 @@
       }
 
       function buildLetterTiles(word) {
-        const clean = word.toLowerCase();
+        const clean = word.toLowerCase().replace(/\s+/g, '');
         const chars = clean.split('');
         const decoyCount = Math.max(2, Math.min(6, Math.round(clean.length * 0.45)));
         const commonPool = 'aeiourstnlcdpmbghfvykwjxqz';
@@ -1793,7 +1945,7 @@
         const opts = item.choices ? [...item.choices].sort(() => Math.random() - 0.5) : ['a', 'an', 'some'];
         document.getElementById('wordLengthHint').textContent = isChoice
           ? (state.island === 'listening' ? (opts.length === 2 ? '聽語音是非題 (T / F)' : '聽語音四選一') : item.choices ? '選擇正確答案' : '選擇 a / an / some')
-          : `${item.word.length} 個字母`;
+          : (item.word.includes(' ') ? `${item.word.split(' ').length} 個字 · ${item.word.replace(/\s+/g, '').length} 個字母` : `${item.word.length} 個字母`);
 
         const choiceRow = document.getElementById('choiceRow');
         choiceRow.classList.toggle('hidden', !isChoice);
@@ -1872,7 +2024,10 @@
           return;
         }
 
-        if (guess === target) {
+        const isCorrect = state.currentItem.choiceMode
+          ? (guess === target)
+          : (guess.replace(/\s+/g, '') === target.replace(/\s+/g, ''));
+        if (isCorrect) {
           state.phase = 'animating';
           setBattleControlsEnabled(false);
           p.mastery[state.currentItem.id] = (p.mastery[state.currentItem.id] || 0) + 1;
@@ -2042,7 +2197,12 @@
         setBGMMode(state.island === 'grammar' ? 'grammar' : state.island === 'listening' ? 'listening' : 'vocab');
         sfxLevelUp();
 
-        const vLabels = { unit1: '🏝️ 單字島 Unit 1', unit2: '🏝️ 單字島 Unit 2', unit3: '🏝️ 單字島 Unit 3', unit4: '🏝️ 單字島 Unit 4', unit5: '🏝️ 單字島 Unit 5', unit6: '🏝️ 單字島 Unit 6', unit7: '🏝️ 單字島 Unit 7' };
+        const vLabels = {
+          unit1: '📖 reading 魔域 Unit 1', unit2: '📖 reading 魔域 Unit 2', unit3: '📖 reading 魔域 Unit 3',
+          unit4: '📖 reading 魔域 Unit 4', unit5: '📖 reading 魔域 Unit 5', unit6: '📖 reading 魔域 Unit 6', unit7: '📖 reading 魔域 Unit 7',
+          all: '📖 reading 魔域全挑戰', lv_all: '🎧 listening 魔域全挑戰'
+        };
+        for (let i = 1; i <= 12; i++) vLabels['lv_u' + i] = `🎧 listening 魔域 Unit ${i}`;
         const stageLabel = state.island === 'listening'
           ? ((LISTENING_UNITS.find(l => l.key === state.unit) || {}).title ? `🎧 聽力島 ${LISTENING_UNITS.find(l => l.key === state.unit).title}` : '🎧 聽力島全挑戰')
           : state.island === 'grammar'
@@ -2058,7 +2218,22 @@
         document.getElementById('clearMistakes').textContent = `${state.mistakes} 次`;
 
         const nextBtn = document.getElementById('btnNextUnit');
-        if (state.island === 'vocab' && state.unit === 'unit1') {
+        if (state.island === 'vocab' && state.unit.startsWith('lv_u')) {
+          const curNum = parseInt(state.unit.replace('lv_u', ''), 10);
+          if (curNum < 12) {
+            nextBtn.textContent = `➡️ 挑戰 listening 魔域 Unit ${curNum + 1}`;
+            nextBtn.dataset.nextIsland = 'vocab';
+            nextBtn.dataset.nextUnit = 'lv_u' + (curNum + 1);
+          } else {
+            nextBtn.textContent = '➡️ 挑戰 listening 魔域全挑戰';
+            nextBtn.dataset.nextIsland = 'vocab';
+            nextBtn.dataset.nextUnit = 'lv_all';
+          }
+        } else if (state.island === 'vocab' && state.unit === 'lv_all') {
+          nextBtn.textContent = '➡️ 前往聽力島 Unit 1';
+          nextBtn.dataset.nextIsland = 'listening';
+          nextBtn.dataset.nextUnit = 'l_u1';
+        } else if (state.island === 'vocab' && state.unit === 'unit1') {
           nextBtn.textContent = '➡️ 挑戰單字島 Unit 2';
           nextBtn.dataset.nextIsland = 'vocab';
           nextBtn.dataset.nextUnit = 'unit2';
@@ -2156,9 +2331,20 @@
         }
 
         const word = state.currentItem.word;
+        const typedNoSpace = typed.replace(/\s+/g, '');
+        let letterIdx = 0;
         for (let i = 0; i < word.length; i++) {
+          if (word[i] === ' ') {
+            const sep = document.createElement('div');
+            sep.className = 'w-2.5 sm:w-4 h-9 sm:h-11 flex items-center justify-center text-slate-500 font-black select-none';
+            sep.textContent = '·';
+            container.appendChild(sep);
+            continue;
+          }
           const box = document.createElement('div');
-          const typedChar = typed[i] || '';
+          const typedChar = typedNoSpace[letterIdx] || '';
+          const currentSlotIdx = letterIdx;
+          letterIdx++;
 
           let displayChar = '';
           let style = 'bg-slate-900 border-slate-600 text-slate-400';
@@ -2167,7 +2353,13 @@
             style = 'bg-slate-900/50 border-slate-700 text-slate-600';
           } else if (typedChar) {
             displayChar = typedChar;
-            style = 'bg-slate-800 border-sky-400 text-white';
+            style = 'bg-slate-800 border-sky-400 text-white cursor-pointer hover:border-rose-400';
+            box.addEventListener('click', () => {
+              if (state.phase === 'battle' && state.island === 'vocab' && !state.currentItem.choiceMode) {
+                state.pickedTileIds.splice(currentSlotIdx, 1);
+                syncTileInput();
+              }
+            });
           }
 
           box.className = `w-8 h-9 sm:w-10 sm:h-11 rounded-lg border-2 flex items-center justify-center font-mono font-extrabold text-base sm:text-xl uppercase transition ${style}`;
@@ -2927,7 +3119,7 @@
           ? Object.values(LISTENING_BANKS).flat()
           : bookTab === 'grammar'
             ? [...GRAMMAR_OTHER_BANKS.g_l1, ...GRAMMAR_OTHER_BANKS.g_l2, ...GRAMMAR_OTHER_BANKS.g_l3, ...GRAMMAR_OTHER_BANKS.g_l4, ...GRAMMAR_UNIT5_LIST, ...GRAMMAR_UNIT6_LIST, ...GRAMMAR_OTHER_BANKS.g_l7, ...GRAMMAR_OTHER_BANKS.g_l8, ...GRAMMAR_OTHER_BANKS.g_l9, ...GRAMMAR_OTHER_BANKS.g_l10, ...GRAMMAR_OTHER_BANKS.g_l11, ...GRAMMAR_OTHER_BANKS.g_l12, ...GRAMMAR_OTHER_BANKS.g_l13, ...GRAMMAR_OTHER_BANKS.g_l14, ...GRAMMAR_OTHER_BANKS.g_l15, ...GRAMMAR_OTHER_BANKS.g_l16, ...GRAMMAR_OTHER_BANKS.g_l17, ...GRAMMAR_OTHER_BANKS.g_l18, ...GRAMMAR_OTHER_BANKS.g_l19, ...GRAMMAR_OTHER_BANKS.g_l20]
-            : VOCAB_LIST;
+            : [...VOCAB_LIST, ...LISTENING_VOCAB_LIST];
         items.forEach(item => {
           const count = p.mastery[item.id] || 0;
           const card = document.createElement('div');
@@ -3179,7 +3371,7 @@
         if (!btn || state.phase !== 'battle' || !state.currentItem) return;
         const tid = Number(btn.getAttribute('data-tile-id'));
         if (state.pickedTileIds.includes(tid)) return;
-        if (state.pickedTileIds.length >= state.currentItem.word.length) return;
+        if (state.pickedTileIds.length >= state.currentItem.word.replace(/\s+/g, '').length) return;
         state.pickedTileIds.push(tid);
         syncTileInput();
       });
@@ -3220,6 +3412,26 @@
       });
 
       initSpeechRateControl();
+      (function initVocabRealmTabs() {
+        const tabR = document.getElementById('tabVocabReading');
+        const tabL = document.getElementById('tabVocabListening');
+        const realmR = document.getElementById('vocabRealmReading');
+        const realmL = document.getElementById('vocabRealmListening');
+        if (!tabR || !tabL || !realmR || !realmL) return;
+        const setRealm = (realm) => {
+          const isR = realm === 'reading';
+          realmR.classList.toggle('hidden', !isR);
+          realmL.classList.toggle('hidden', isR);
+          tabR.className = isR
+            ? 'px-3 py-1.5 rounded-lg bg-sky-600 text-white font-extrabold text-xs transition'
+            : 'px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-300 font-extrabold text-xs transition';
+          tabL.className = !isR
+            ? 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold text-xs transition'
+            : 'px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-300 font-extrabold text-xs transition';
+        };
+        tabR.addEventListener('click', () => setRealm('reading'));
+        tabL.addEventListener('click', () => setRealm('listening'));
+      })();
       document.getElementById('btnPronounce').addEventListener('click', () => {
         if (state.currentItem) speakWord(state.currentItem.speak || state.currentItem.word, getSelectedSpeechRate());
       });
