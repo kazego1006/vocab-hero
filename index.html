@@ -376,9 +376,17 @@
             <span class="text-xl">🔊</span>
             <span id="pronounceLabel">聽發音</span>
           </button>
-          <button id="btnSlowSpeak" type="button" class="hidden px-3.5 py-2.5 sm:py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-1 disabled:opacity-40" title="慢速再聽一次">
+          <button id="btnSlowSpeak" type="button" class="hidden px-3 py-2.5 sm:py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-1 disabled:opacity-40" title="比目前語速再慢一級重播">
             <span>🐢</span><span>慢速</span>
           </button>
+          <select id="speechRateSelect" aria-label="語速調整" title="調整朗讀語速" class="px-2.5 py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-200 font-bold text-xs sm:text-sm shadow-lg outline-none focus:border-emerald-400 cursor-pointer disabled:opacity-40">
+            <option value="0.35">🐢 0.35x 極慢</option>
+            <option value="0.45">🐢 0.45x 超慢</option>
+            <option value="0.55">0.55x 很慢</option>
+            <option value="0.7" selected>0.7x 慢速</option>
+            <option value="0.85">0.85x 稍慢</option>
+            <option value="1">1.0x 正常</option>
+          </select>
         </div>
       </div>
 
@@ -984,116 +992,116 @@
       };
 
       const LISTENING_UNITS = [
-        { key: 'l_u1', num: 1, title: 'U1 My First Day at School', desc: 'desk, book, ruler, classroom, calendar｜開學第一天' },
-        { key: 'l_u2', num: 2, title: 'U2 My Day', desc: 'brush, go to bed, pajamas, wake up, walk to school｜我的一天' },
-        { key: 'l_u3', num: 3, title: 'U3 All of Us', desc: 'parents, brother, family, grandmother, baby｜我們一家人' },
-        { key: 'l_u4', num: 4, title: 'U4 At School', desc: 'study, science, interesting, schedule, math｜學校生活' },
-        { key: 'l_u5', num: 5, title: 'U5 On the Farm', desc: 'animal, run, ride, sleep, farmer｜在農場裡' },
-        { key: 'l_u6', num: 6, title: 'U6 What Do You Want to Eat?', desc: 'plate, delicious, soup, dessert, salad｜想吃什麼呢' },
-        { key: 'l_u7', num: 7, title: 'U7 Let\'s Go Shopping!', desc: 'clothing store, buy, shoe store, food court, money｜一起去逛街' },
-        { key: 'l_u8', num: 8, title: 'U8 Weekends Are Fun', desc: 'river, fishing, bicycle, mountain, skiing｜週末真有趣' },
-        { key: 'l_u9', num: 9, title: 'U9 We Won!', desc: 'team, score, win, basketball, lose｜我們贏了' },
-        { key: 'l_u10', num: 10, title: 'U10 My Party!', desc: 'present, invitation, costume, party, decorate｜我的派對' },
-        { key: 'l_u11', num: 11, title: 'U11 How Is the Weather?', desc: 'cloudy, lightning, fine, rain, sunny｜天氣如何' },
-        { key: 'l_u12', num: 12, title: 'U12 Vacation Time', desc: 'airplane, surf, hotel, vacation, sledding, paint｜假期時間' }
+        { key: 'l_u1', num: 1, title: 'U1 My First Day at School', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u2', num: 2, title: 'U2 My Day', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u3', num: 3, title: 'U3 All of Us', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u4', num: 4, title: 'U4 At School', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u5', num: 5, title: 'U5 On the Farm', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u6', num: 6, title: 'U6 What Do You Want to Eat?', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u7', num: 7, title: 'U7 Let\'s Go Shopping!', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u8', num: 8, title: 'U8 Weekends Are Fun', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u9', num: 9, title: 'U9 We Won!', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u10', num: 10, title: 'U10 My Party!', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u11', num: 11, title: 'U11 How Is the Weather?', desc: '回應配對・聽音選字・填空・對話・是非・測驗' },
+        { key: 'l_u12', num: 12, title: 'U12 Vacation Time', desc: '回應配對・聽音選字・填空・對話・是非・測驗' }
       ];
 
       const LISTENING_BANKS = {
         l_u1: [
-          { id: 'lu1_1', unitLabel: 'Listening U1 #1', speak: 'Hi, I am Amy. Good to meet you on our first day at school.', prompt: '🎧 聽語音：說話的人叫什麼名字？', sub: 'Passage 1: Good to Meet You', word: 'Amy', choices: ['Amy', 'Anna', 'Emma', 'May'], choiceMode: true },
-          { id: 'lu1_2', unitLabel: 'Listening U1 #2', speak: 'Please put your book and ruler on the desk.', prompt: '🎧 聽語音：要把書和尺放在哪裡？', sub: '關鍵字：desk, book, ruler', word: 'On the desk', choices: ['On the desk', 'In the bag', 'By the window', 'Under the chair'], choiceMode: true },
-          { id: 'lu1_3', unitLabel: 'Listening U1 #3', speak: 'Excuse me, where is my class? Oh, your classroom is next to the library.', prompt: '🎧 聽語音：她的教室在哪裡？', sub: 'Passage 2: Where Is My Class?', word: 'Next to the library', choices: ['Next to the library', 'Near the playground', 'Behind the gym', 'On the roof'], choiceMode: true },
-          { id: 'lu1_4', unitLabel: 'Listening U1 #4', speak: 'Look at the big calendar on the wall. Today is September first.', prompt: '🎧 聽語音：牆上的日曆顯示今天是幾月幾號？', sub: '關鍵字：calendar', word: 'September 1st', choices: ['September 1st', 'October 1st', 'September 10th', 'August 1st'], choiceMode: true },
-          { id: 'lu1_5', unitLabel: 'Listening U1 #5', speak: 'Welcome to Room 215. Everyone, please sit down and open your book.', prompt: '🎧 聽語音：這裡是幾號教室？', sub: 'Passage 3: Welcome to Room 215', word: 'Room 215', choices: ['Room 215', 'Room 250', 'Room 205', 'Room 125'], choiceMode: true },
-          { id: 'lu1_6', unitLabel: 'Listening U1 #6', speak: 'This is our new classroom. There is a ruler on every desk.', prompt: '🎧 聽語音：每張書桌上有什麼東西？', sub: '關鍵字：classroom, ruler', word: 'A ruler', choices: ['A ruler', 'A marker', 'An eraser', 'A calendar'], choiceMode: true }
+          { id: 'lu1_1', unitLabel: 'U1 Warm-Up 回應', speak: 'Hello! What is your name?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'My name is Alex.', choices: ['My name is Alex.', 'I am 10 years old.', 'It is Room 215.', 'Yes, she is kind.'], choiceMode: true },
+          { id: 'lu1_2', unitLabel: 'U1 Practice 1 選字', speak: 'Look at the big calendar in our classroom.', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'calendar', choices: ['calendar', 'computer', 'calculator', 'camera'], choiceMode: true },
+          { id: 'lu1_3', unitLabel: 'U1 Dictation 填空', speak: 'Hi, I am Tony. It is nice to meet you. Nice to meet you, too!', prompt: '🎧 聽對話填空：It is _____ to meet you.', sub: 'Practice 1C / 聽寫填空', word: 'nice', choices: ['nice', 'new', 'next', 'name'], choiceMode: true },
+          { id: 'lu1_4', unitLabel: 'U1 Practice 2 對話', speak: 'Excuse me, is this Mrs. Green\'s classroom? No, Mrs. Green teaches in Room 215. Oh, thank you!', prompt: '🎧 聽對話理解：Mrs. Green 在幾號教室上課？', sub: 'Practice 2：延伸對話筆記', word: 'Room 215', choices: ['Room 215', 'Room 250', 'Room 205', 'Room 115'], choiceMode: true },
+          { id: 'lu1_5', unitLabel: 'U1 Practice 3 是非', speak: 'Welcome to class, Peter! There is an empty desk next to Tom, and there are new books on your desk.', prompt: '🎧 是非題：There are no books on Peter\'s desk.', sub: 'Practice 3：判斷 True 或 False', word: 'False (錯誤)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu1_6', unitLabel: 'U1 Quiz 測驗', speak: 'Good morning, class! Please put your ruler and book on your desk. Today is your first day at school.', prompt: '🎧 Quiz：請問說話的人是誰？', sub: 'Quiz D：聽辨說話者身分', word: 'A teacher', choices: ['A teacher', 'A student', 'A parent', 'A bus driver'], choiceMode: true }
         ],
         l_u2: [
-          { id: 'lu2_1', unitLabel: 'Listening U2 #1', speak: 'After school, I usually brush my teeth and do my homework.', prompt: '🎧 聽語音：放學後他通常會做什麼？', sub: 'Passage 1: What Do You Do After School?', word: 'Brush teeth & homework', choices: ['Brush teeth & homework', 'Watch TV & sleep', 'Play soccer & swim', 'Cook dinner & read'], choiceMode: true },
-          { id: 'lu2_2', unitLabel: 'Listening U2 #2', speak: 'I wake up at seven o\'clock every weekday morning.', prompt: '🎧 聽語音：他平日早上幾點起床？', sub: '關鍵字：wake up', word: '7:00 AM', choices: ['7:00 AM', '6:30 AM', '7:30 AM', '8:00 AM'], choiceMode: true },
-          { id: 'lu2_3', unitLabel: 'Listening U2 #3', speak: 'Tell me about your day. Do you take the bus or walk to school?', prompt: '🎧 聽語音：這句話是在問對方怎麼去哪裡？', sub: 'Passage 2: Tell Me About Your Day', word: 'Go to school', choices: ['Go to school', 'Go to bed', 'Go to the park', 'Go to the store'], choiceMode: true },
-          { id: 'lu2_4', unitLabel: 'Listening U2 #4', speak: 'I put on my blue pajamas and go to bed at nine thirty.', prompt: '🎧 聽語音：他穿上什麼顏色的睡衣？', sub: '關鍵字：pajamas, go to bed', word: 'Blue pajamas', choices: ['Blue pajamas', 'Green pajamas', 'Yellow pajamas', 'Red pajamas'], choiceMode: true },
-          { id: 'lu2_5', unitLabel: 'Listening U2 #5', speak: 'On weekends, I skateboard with my best friend Leo at the park.', prompt: '🎧 聽語音：週末他和誰一起玩滑板？', sub: 'Passage 3: Who Do You Skateboard With?', word: 'Leo', choices: ['Leo', 'Max', 'Sam', 'Tom'], choiceMode: true },
-          { id: 'lu2_6', unitLabel: 'Listening U2 #6', speak: 'First I wake up, then I brush my hair, and finally I walk to school.', prompt: '🎧 聽語音：最後一步是什麼？', sub: '關鍵字：wake up, brush, walk to school', word: 'Walk to school', choices: ['Walk to school', 'Put on pajamas', 'Go to bed', 'Wash the car'], choiceMode: true }
+          { id: 'lu2_1', unitLabel: 'U2 Warm-Up 回應', speak: 'What do you do after school?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'I do my homework.', choices: ['I do my homework.', 'I am nine years old.', 'My desk is blue.', 'It is Monday.'], choiceMode: true },
+          { id: 'lu2_2', unitLabel: 'U2 Practice 1 選字', speak: 'Before I go to bed, I always put on my warm pajamas.', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'pajamas', choices: ['pajamas', 'pancakes', 'pencils', 'pillows'], choiceMode: true },
+          { id: 'lu2_3', unitLabel: 'U2 Dictation 填空', speak: 'I wake up at seven o\'clock and brush my teeth every morning.', prompt: '🎧 聽句子填空：I _____ my teeth every morning.', sub: 'Practice 1C / 聽寫填空', word: 'brush', choices: ['brush', 'bring', 'break', 'build'], choiceMode: true },
+          { id: 'lu2_4', unitLabel: 'U2 Practice 2 對話', speak: 'Tell me about your day, Ben. How do you go to school? I walk to school with my sister at seven thirty.', prompt: '🎧 聽對話理解：Ben 怎麼去上學？', sub: 'Practice 2：延伸對話理解', word: 'Walk to school', choices: ['Walk to school', 'Take the bus', 'Ride a bike', 'Go by car'], choiceMode: true },
+          { id: 'lu2_5', unitLabel: 'U2 Practice 3 是非', speak: 'On weekends, I do not wake up early. I skateboard with my friend Leo at the park in the afternoon.', prompt: '🎧 是非題：He skateboards with Leo on weekends.', sub: 'Practice 3：判斷 True 或 False', word: 'True (正確)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu2_6', unitLabel: 'U2 Quiz 測驗', speak: 'First I wake up, next I eat breakfast, and at night I go to bed at nine o\'clock.', prompt: '🎧 Quiz：他晚上幾點去睡覺？', sub: 'Quiz D：關鍵時間細節', word: '9:00 PM', choices: ['9:00 PM', '7:00 PM', '8:00 PM', '10:00 PM'], choiceMode: true }
         ],
         l_u3: [
-          { id: 'lu3_1', unitLabel: 'Listening U3 #1', speak: 'Do you have any brothers or sisters? Yes, I have one older brother.', prompt: '🎧 聽語音：他有什麼兄弟姊妹？', sub: 'Passage 1: Do You Have Any Brothers or Sisters?', word: 'One older brother', choices: ['One older brother', 'Two younger sisters', 'One baby sister', 'No brothers or sisters'], choiceMode: true },
-          { id: 'lu3_2', unitLabel: 'Listening U3 #2', speak: 'There are five people in my family: my parents, my brother, my sister, and me.', prompt: '🎧 聽語音：他家總共有幾個人？', sub: '關鍵字：family, parents', word: '5 people', choices: ['5 people', '4 people', '6 people', '3 people'], choiceMode: true },
-          { id: 'lu3_3', unitLabel: 'Listening U3 #3', speak: 'Do you live with your parents? Yes, and my grandmother lives with us too.', prompt: '🎧 聽語音：除了爸媽之外，誰也跟他們住在一起？', sub: 'Passage 2: Do You Live with Your Parents?', word: 'Grandmother', choices: ['Grandmother', 'Grandfather', 'Aunt', 'Uncle'], choiceMode: true },
-          { id: 'lu3_4', unitLabel: 'Listening U3 #4', speak: 'My grandmother loves baking cookies for our whole family on Sundays.', prompt: '🎧 聽語音：奶奶每個星期天喜歡做什麼？', sub: '關鍵字：grandmother, family', word: 'Baking cookies', choices: ['Baking cookies', 'Reading books', 'Painting pictures', 'Planting flowers'], choiceMode: true },
-          { id: 'lu3_5', unitLabel: 'Listening U3 #5', speak: 'This is my baby brother. He is only six months old and sleeps a lot.', prompt: '🎧 聽語音：小弟弟現在幾個月大？', sub: 'Passage 3: This Is My Baby Brother', word: '6 months old', choices: ['6 months old', '2 months old', '1 year old', '9 months old'], choiceMode: true },
-          { id: 'lu3_6', unitLabel: 'Listening U3 #6', speak: 'My parents are very kind. They read a story to the baby every night.', prompt: '🎧 聽語音：爸媽每天晚上對小寶寶做什麼？', sub: '關鍵字：parents, baby', word: 'Read a story', choices: ['Read a story', 'Sing a song', 'Play a game', 'Watch a movie'], choiceMode: true }
+          { id: 'lu3_1', unitLabel: 'U3 Warm-Up 回應', speak: 'Do you have any brothers or sisters?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'Yes, I have one brother.', choices: ['Yes, I have one brother.', 'I walk to school.', 'It is a red ruler.', 'Yes, it is sunny.'], choiceMode: true },
+          { id: 'lu3_2', unitLabel: 'U3 Practice 1 選字', speak: 'My grandmother makes yummy cookies for our family.', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'grandmother', choices: ['grandmother', 'grandfather', 'groundhog', 'gardener'], choiceMode: true },
+          { id: 'lu3_3', unitLabel: 'U3 Dictation 填空', speak: 'I live with my parents and my little baby brother.', prompt: '🎧 聽句子填空：I live with my _____ and my baby brother.', sub: 'Practice 1C / 聽寫填空', word: 'parents', choices: ['parents', 'pencils', 'parrots', 'partners'], choiceMode: true },
+          { id: 'lu3_4', unitLabel: 'U3 Practice 2 對話', speak: 'Who is in this photo? That is my family. There are my parents, my older brother, and my six-month-old baby sister.', prompt: '🎧 聽對話理解：照片裡共有幾個人（加上說話者）？', sub: 'Practice 2：延伸對話筆記', word: '5 people', choices: ['5 people', '3 people', '4 people', '6 people'], choiceMode: true },
+          { id: 'lu3_5', unitLabel: 'U3 Practice 3 是非', speak: 'This is my baby brother, Sam. He is very small and sleeps a lot. He cannot walk yet.', prompt: '🎧 是非題：Sam can walk very fast.', sub: 'Practice 3：判斷 True 或 False', word: 'False (錯誤)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu3_6', unitLabel: 'U3 Quiz 測驗', speak: 'Do you live with your parents? Yes, and my grandmother lives with us in our big house too.', prompt: '🎧 Quiz：除了爸媽之外，誰也住在他們家？', sub: 'Quiz D：家庭成員細節', word: 'Grandmother', choices: ['Grandmother', 'Grandfather', 'Aunt', 'Cousin'], choiceMode: true }
         ],
         l_u4: [
-          { id: 'lu4_1', unitLabel: 'Listening U4 #1', speak: 'Science is my favorite subject! It is so interesting.', prompt: '🎧 聽語音：他最喜歡的科目是什麼？', sub: 'Passage 1: It\'s My Favorite!', word: 'Science', choices: ['Science', 'Math', 'History', 'Music'], choiceMode: true },
-          { id: 'lu4_2', unitLabel: 'Listening U4 #2', speak: 'I need to check my schedule. We have math before lunch.', prompt: '🎧 聽語音：午餐前要上什麼課？', sub: '關鍵字：schedule, math', word: 'Math', choices: ['Math', 'Science', 'Art', 'English'], choiceMode: true },
-          { id: 'lu4_3', unitLabel: 'Listening U4 #3', speak: 'Can you help me? I have to study for my math test tomorrow.', prompt: '🎧 聽語音：他明天有什麼考試？', sub: 'Passage 2: Can You Help Me?', word: 'Math test', choices: ['Math test', 'Science test', 'Spelling test', 'Music test'], choiceMode: true },
-          { id: 'lu4_4', unitLabel: 'Listening U4 #4', speak: 'We study science on Tuesday and Thursday afternoons.', prompt: '🎧 聽語音：什麼時候會上自然科學課？', sub: '關鍵字：study, science', word: 'Tue & Thu', choices: ['Tue & Thu', 'Mon & Wed', 'Wed & Fri', 'Mon & Fri'], choiceMode: true },
-          { id: 'lu4_5', unitLabel: 'Listening U4 #5', speak: 'Who is your favorite teacher? Mr. Brown makes every lesson interesting!', prompt: '🎧 聽語音：他最喜歡哪一位老師？', sub: 'Passage 3: Who\'s Your Favorite Teacher?', word: 'Mr. Brown', choices: ['Mr. Brown', 'Mr. Green', 'Ms. White', 'Ms. Black'], choiceMode: true },
-          { id: 'lu4_6', unitLabel: 'Listening U4 #6', speak: 'Our school schedule shows art class is right after science.', prompt: '🎧 聽語音：自然課之後是什麼課？', sub: '關鍵字：schedule, science', word: 'Art class', choices: ['Art class', 'Math class', 'PE class', 'Music class'], choiceMode: true }
+          { id: 'lu4_1', unitLabel: 'U4 Warm-Up 回應', speak: 'Who is your favorite teacher?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'My favorite teacher is Mr. Brown.', choices: ['My favorite teacher is Mr. Brown.', 'I like tomato soup.', 'I go to bed at nine.', 'It is next to the desk.'], choiceMode: true },
+          { id: 'lu4_2', unitLabel: 'U4 Practice 1 選字', speak: 'Let me check my school schedule for Tuesday.', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'schedule', choices: ['schedule', 'schoolbag', 'science', 'scissors'], choiceMode: true },
+          { id: 'lu4_3', unitLabel: 'U4 Dictation 填空', speak: 'Science is my favorite subject because it is very interesting.', prompt: '🎧 聽句子填空：Science is very _____.', sub: 'Practice 1C / 聽寫填空', word: 'interesting', choices: ['interesting', 'internet', 'important', 'inviting'], choiceMode: true },
+          { id: 'lu4_4', unitLabel: 'U4 Practice 2 對話', speak: 'Can you help me, Mia? Sure, what do you need? I have to study for my math test tomorrow, and this problem is hard.', prompt: '🎧 聽對話理解：他明天要考哪一科？', sub: 'Practice 2：延伸對話理解', word: 'Math', choices: ['Math', 'Science', 'Art', 'English'], choiceMode: true },
+          { id: 'lu4_5', unitLabel: 'U4 Practice 3 是非', speak: 'We have science class on Monday and Wednesday. I love doing experiments in science class!', prompt: '🎧 是非題：The speaker likes science class.', sub: 'Practice 3：判斷 True 或 False', word: 'True (正確)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu4_6', unitLabel: 'U4 Quiz 測驗', speak: 'Please open your science notebooks and look at the plants on the table. We will study how they grow.', prompt: '🎧 Quiz：這段話最可能發生在哪裡？', sub: 'Quiz D：聽辨場所情境', word: 'In the classroom', choices: ['In the classroom', 'At the shoe store', 'On the farm', 'At the food court'], choiceMode: true }
         ],
         l_u5: [
-          { id: 'lu5_1', unitLabel: 'Listening U5 #1', speak: 'What is the farmer doing? He is feeding the cows in the barn.', prompt: '🎧 聽語音：農夫正在做什麼？', sub: 'Passage 1: What\'s the Farmer Doing?', word: 'Feeding the cows', choices: ['Feeding the cows', 'Washing the tractor', 'Picking apples', 'Painting the fence'], choiceMode: true },
-          { id: 'lu5_2', unitLabel: 'Listening U5 #2', speak: 'Look at that brown horse! It loves to run fast in the field.', prompt: '🎧 聽語音：棕色的馬喜歡做什麼？', sub: '關鍵字：run', word: 'Run fast', choices: ['Run fast', 'Sleep all day', 'Swim in the pond', 'Jump on the roof'], choiceMode: true },
-          { id: 'lu5_3', unitLabel: 'Listening U5 #3', speak: 'Do you have lots of animals? Yes, we have ten sheep and twelve chickens.', prompt: '🎧 聽語音：農場裡有幾隻綿羊？', sub: 'Passage 2: Do You Have Lots of Animals?', word: '10 sheep', choices: ['10 sheep', '12 sheep', '8 sheep', '20 sheep'], choiceMode: true },
-          { id: 'lu5_4', unitLabel: 'Listening U5 #4', speak: 'The baby pig is tired. It wants to sleep under the big tree.', prompt: '🎧 聽語音：小豬想睡在哪裡？', sub: '關鍵字：sleep', word: 'Under the tree', choices: ['Under the tree', 'In the house', 'Near the lake', 'On the grass'], choiceMode: true },
-          { id: 'lu5_5', unitLabel: 'Listening U5 #5', speak: 'Welcome to my farm! Would you like to ride a pony today?', prompt: '🎧 聽語音：主人邀請客人做什麼？', sub: 'Passage 3: Welcome to My Farm', word: 'Ride a pony', choices: ['Ride a pony', 'Milk a cow', 'Feed a duck', 'Wash a pig'], choiceMode: true },
-          { id: 'lu5_6', unitLabel: 'Listening U5 #6', speak: 'My favorite farm animal is the sheep because it is soft and cute.', prompt: '🎧 聽語音：他最喜歡哪一種農場動物？', sub: '關鍵字：animal', word: 'Sheep', choices: ['Sheep', 'Cow', 'Duck', 'Horse'], choiceMode: true }
+          { id: 'lu5_1', unitLabel: 'U5 Warm-Up 回應', speak: 'What is the farmer doing right now?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'He is feeding the cows.', choices: ['He is feeding the cows.', 'He is ten years old.', 'I like science class.', 'Yes, it is cloudy.'], choiceMode: true },
+          { id: 'lu5_2', unitLabel: 'U5 Practice 1 選字', speak: 'My favorite farm animal is the horse because it can run fast.', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'animal', choices: ['animal', 'apple', 'airplane', 'answer'], choiceMode: true },
+          { id: 'lu5_3', unitLabel: 'U5 Dictation 填空', speak: 'Welcome to my farm! Would you like to ride a pony today?', prompt: '🎧 聽句子填空：Would you like to _____ a pony?', sub: 'Practice 1C / 聽寫填空', word: 'ride', choices: ['ride', 'run', 'read', 'rain'], choiceMode: true },
+          { id: 'lu5_4', unitLabel: 'U5 Practice 2 對話', speak: 'Do you have lots of animals on your farm? Yes! We have ten sheep, five cows, and twelve chickens.', prompt: '🎧 聽對話理解：農場裡有幾隻綿羊？', sub: 'Practice 2：延伸對話筆記', word: '10 sheep', choices: ['10 sheep', '5 sheep', '12 sheep', '15 sheep'], choiceMode: true },
+          { id: 'lu5_5', unitLabel: 'U5 Practice 3 是非', speak: 'Look at the little brown pig. It is very tired, so it is going to sleep under the big apple tree.', prompt: '🎧 是非題：The pig is running in the field.', sub: 'Practice 3：判斷 True 或 False', word: 'False (錯誤)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu5_6', unitLabel: 'U5 Quiz 測驗', speak: 'Every morning I wake up early to feed the chickens, milk the cows, and water the vegetables.', prompt: '🎧 Quiz：請問說話的人是誰？', sub: 'Quiz D：聽辨說話者身分', word: 'A farmer', choices: ['A farmer', 'A teacher', 'A baker', 'A pilot'], choiceMode: true }
         ],
         l_u6: [
-          { id: 'lu6_1', unitLabel: 'Listening U6 #1', speak: 'What do you have for breakfast? I usually have a bowl of warm soup and bread.', prompt: '🎧 聽語音：他早餐通常吃什麼？', sub: 'Passage 1: What Do You Have for Breakfast?', word: 'Soup and bread', choices: ['Soup and bread', 'Salad and fish', 'Cake and juice', 'Rice and eggs'], choiceMode: true },
-          { id: 'lu6_2', unitLabel: 'Listening U6 #2', speak: 'Please pass me a clean plate. I want some fresh green salad.', prompt: '🎧 聽語音：他請對方遞給他什麼？', sub: '關鍵字：plate, salad', word: 'A clean plate', choices: ['A clean plate', 'A big spoon', 'A sharp knife', 'A cold cup'], choiceMode: true },
-          { id: 'lu6_3', unitLabel: 'Listening U6 #3', speak: 'I am so hungry! Let us eat a big salad before the main dish.', prompt: '🎧 聽語音：他在主餐前想先吃什麼？', sub: 'Passage 2: I\'m So Hungry!', word: 'A big salad', choices: ['A big salad', 'Hot soup', 'Sweet dessert', 'Fresh fruit'], choiceMode: true },
-          { id: 'lu6_4', unitLabel: 'Listening U6 #4', speak: 'After dinner, we are having strawberry ice cream for dessert.', prompt: '🎧 聽語音：晚餐後的甜點是什麼？', sub: '關鍵字：dessert', word: 'Strawberry ice cream', choices: ['Strawberry ice cream', 'Chocolate cake', 'Apple pie', 'Fruit salad'], choiceMode: true },
-          { id: 'lu6_5', unitLabel: 'Listening U6 #5', speak: 'Tomato soup and garlic bread? That sounds delicious!', prompt: '🎧 聽語音：什麼口味的湯聽起來很美味？', sub: 'Passage 3: It Sounds Delicious!', word: 'Tomato soup', choices: ['Tomato soup', 'Chicken soup', 'Corn soup', 'Mushroom soup'], choiceMode: true },
-          { id: 'lu6_6', unitLabel: 'Listening U6 #6', speak: 'This salad is delicious! Put it on the blue plate, please.', prompt: '🎧 聽語音：沙拉要放在哪個盤子上？', sub: '關鍵字：delicious, salad, plate', word: 'Blue plate', choices: ['Blue plate', 'Red plate', 'White plate', 'Green plate'], choiceMode: true }
+          { id: 'lu6_1', unitLabel: 'U6 Warm-Up 回應', speak: 'What do you have for breakfast?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'I have warm soup and bread.', choices: ['I have warm soup and bread.', 'I have one older brother.', 'It is on the third floor.', 'I go skiing on weekends.'], choiceMode: true },
+          { id: 'lu6_2', unitLabel: 'U6 Practice 1 選字', speak: 'After dinner, we are eating strawberry ice cream for dessert.', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'dessert', choices: ['dessert', 'desk', 'dinner', 'drink'], choiceMode: true },
+          { id: 'lu6_3', unitLabel: 'U6 Dictation 填空', speak: 'Tomato soup and fresh green salad? That sounds delicious!', prompt: '🎧 聽對話填空：That sounds _____!', sub: 'Practice 1C / 聽寫填空', word: 'delicious', choices: ['delicious', 'different', 'difficult', 'dangerous'], choiceMode: true },
+          { id: 'lu6_4', unitLabel: 'U6 Practice 2 對話', speak: 'I am so hungry! What do you want to eat? I want a bowl of chicken soup and a green salad on a big plate.', prompt: '🎧 聽對話理解：對方想喝什麼口味的湯？', sub: 'Practice 2：延伸對話理解', word: 'Chicken soup', choices: ['Chicken soup', 'Tomato soup', 'Corn soup', 'Fish soup'], choiceMode: true },
+          { id: 'lu6_5', unitLabel: 'U6 Practice 3 是非', speak: 'Please pass me a clean blue plate. I want to put this fresh fruit salad on it.', prompt: '🎧 是非題：He wants a clean blue plate for the salad.', sub: 'Practice 3：判斷 True 或 False', word: 'True (正確)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu6_6', unitLabel: 'U6 Quiz 測驗', speak: 'Welcome! Here is your menu. Today our special is hot vegetable soup, fresh salad, and chocolate cake for dessert.', prompt: '🎧 Quiz：這段話最可能發生在哪裡？', sub: 'Quiz D：聽辨場所情境', word: 'At a restaurant', choices: ['At a restaurant', 'At a shoe store', 'In a classroom', 'On a farm'], choiceMode: true }
         ],
         l_u7: [
-          { id: 'lu7_1', unitLabel: 'Listening U7 #1', speak: 'First, let us look at books at the bookstore before we go to the food court.', prompt: '🎧 聽語音：他們打算先去哪裡？', sub: 'Passage 1: Let\'s Look at Books', word: 'Bookstore', choices: ['Bookstore', 'Food court', 'Shoe store', 'Clothing store'], choiceMode: true },
-          { id: 'lu7_2', unitLabel: 'Listening U7 #2', speak: 'I need to buy a new T-shirt at the clothing store.', prompt: '🎧 聽語音：他要去服飾店買什麼？', sub: '關鍵字：buy, clothing store', word: 'A T-shirt', choices: ['A T-shirt', 'New shoes', 'A cap', 'A jacket'], choiceMode: true },
-          { id: 'lu7_3', unitLabel: 'Listening U7 #3', speak: 'Do you want to go to the mall? Yes, I want to visit the shoe store.', prompt: '🎧 聽語音：他想去商場的哪一間店？', sub: 'Passage 2: Do You Want to Go to the Mall?', word: 'Shoe store', choices: ['Shoe store', 'Clothing store', 'Toy store', 'Bookstore'], choiceMode: true },
-          { id: 'lu7_4', unitLabel: 'Listening U7 #4', speak: 'I brought twenty dollars of money for lunch at the food court.', prompt: '🎧 聽語音：他帶了多少錢去美食街？', sub: '關鍵字：money, food court', word: '$20', choices: ['$20', '$12', '$30', '$15'], choiceMode: true },
-          { id: 'lu7_5', unitLabel: 'Listening U7 #5', speak: 'I know where they are! The food court is on the third floor.', prompt: '🎧 聽語音：美食街在幾樓？', sub: 'Passage 3: I Know Where They Are', word: '3rd floor', choices: ['3rd floor', '1st floor', '2nd floor', '4th floor'], choiceMode: true },
-          { id: 'lu7_6', unitLabel: 'Listening U7 #6', speak: 'Can I buy these red sneakers? Let me check how much money I have.', prompt: '🎧 聽語音：他想買什麼顏色的球鞋？', sub: '關鍵字：buy, money', word: 'Red sneakers', choices: ['Red sneakers', 'White sneakers', 'Black sneakers', 'Blue sneakers'], choiceMode: true }
+          { id: 'lu7_1', unitLabel: 'U7 Warm-Up 回應', speak: 'Do you want to go to the mall with me?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'Sure! Let\'s go shopping!', choices: ['Sure! Let\'s go shopping!', 'My name is Peter.', 'It is raining outside.', 'I woke up at seven.'], choiceMode: true },
+          { id: 'lu7_2', unitLabel: 'U7 Practice 1 選字', speak: 'Let us eat lunch together at the food court on the third floor.', prompt: '🎧 聽句子，選出你聽到的關鍵片語：', sub: 'Practice 1A：聽音圈字', word: 'food court', choices: ['food court', 'shoe store', 'clothing store', 'book store'], choiceMode: true },
+          { id: 'lu7_3', unitLabel: 'U7 Dictation 填空', speak: 'I brought twenty dollars of money to buy a new jacket.', prompt: '🎧 聽句子填空：I brought twenty dollars of _____ to buy a jacket.', sub: 'Practice 1C / 聽寫填空', word: 'money', choices: ['money', 'morning', 'mountain', 'monkey'], choiceMode: true },
+          { id: 'lu7_4', unitLabel: 'U7 Practice 2 對話', speak: 'Let\'s look at books first! Okay, and after the bookstore, I know where the shoe store is. It is right next to the clothing store.', prompt: '🎧 聽對話理解：鞋店在什麼店的旁邊？', sub: 'Practice 2：延伸對話筆記', word: 'Clothing store', choices: ['Clothing store', 'Food court', 'Toy store', 'Ice cream shop'], choiceMode: true },
+          { id: 'lu7_5', unitLabel: 'U7 Practice 3 是非', speak: 'I need to buy new white sneakers at the shoe store, but I only have five dollars, so I cannot buy them today.', prompt: '🎧 是非題：He has enough money to buy the sneakers.', sub: 'Practice 3：判斷 True 或 False', word: 'False (錯誤)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu7_6', unitLabel: 'U7 Quiz 測驗', speak: 'Can I help you? These blue jeans are on sale today, and the fitting room is right over there.', prompt: '🎧 Quiz：這段話最可能發生在哪一間店？', sub: 'Quiz D：聽辨場所情境', word: 'Clothing store', choices: ['Clothing store', 'Food court', 'Bookstore', 'Classroom'], choiceMode: true }
         ],
         l_u8: [
-          { id: 'lu8_1', unitLabel: 'Listening U8 #1', speak: 'I bought a new bicycle yesterday. It is bright green.', prompt: '🎧 聽語音：他昨天買了什麼？', sub: 'Passage 1: I Bought a New Bicycle', word: 'A green bicycle', choices: ['A green bicycle', 'A blue skateboard', 'A red scooter', 'A yellow helmet'], choiceMode: true },
-          { id: 'lu8_2', unitLabel: 'Listening U8 #2', speak: 'My dad and I went fishing at the river on Saturday morning.', prompt: '🎧 聽語音：星期六早上他們去哪裡釣魚？', sub: '關鍵字：fishing, river', word: 'At the river', choices: ['At the river', 'At the beach', 'In the pool', 'At the zoo'], choiceMode: true },
-          { id: 'lu8_3', unitLabel: 'Listening U8 #3', speak: 'We went skiing on the mountain last weekend. It was exciting!', prompt: '🎧 聽語音：上週末在山上做什麼運動？', sub: 'Passage 2: It Was Exciting', word: 'Skiing', choices: ['Skiing', 'Fishing', 'Swimming', 'Skating'], choiceMode: true },
-          { id: 'lu8_4', unitLabel: 'Listening U8 #4', speak: 'Do you like riding your bicycle near the river?', prompt: '🎧 聽語音：這句話是在問哪裡騎腳踏車？', sub: '關鍵字：bicycle, river', word: 'Near the river', choices: ['Near the river', 'Up the mountain', 'Inside the mall', 'At school'], choiceMode: true },
-          { id: 'lu8_5', unitLabel: 'Listening U8 #5', speak: 'Did you have fun on the mountain? Yes, I caught three fish near the camp too.', prompt: '🎧 聽語音：他在營地附近抓到了幾條魚？', sub: 'Passage 3: Did You Have Fun?', word: '3 fish', choices: ['3 fish', '2 fish', '4 fish', '5 fish'], choiceMode: true },
-          { id: 'lu8_6', unitLabel: 'Listening U8 #6', speak: 'In winter, the tall mountain is great for skiing.', prompt: '🎧 聽語音：冬天這座高山很適合做什麼？', sub: '關鍵字：mountain, skiing', word: 'Skiing', choices: ['Skiing', 'Fishing', 'Biking', 'Sailing'], choiceMode: true }
+          { id: 'lu8_1', unitLabel: 'U8 Warm-Up 回應', speak: 'Did you have fun on the weekend?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'Yes, it was exciting!', choices: ['Yes, it was exciting!', 'I have a red ruler.', 'The food court is upstairs.', 'My party is on Friday.'], choiceMode: true },
+          { id: 'lu8_2', unitLabel: 'U8 Practice 1 選字', speak: 'My dad and I went fishing by the clear blue river.', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'river', choices: ['river', 'ruler', 'rider', 'rabbit'], choiceMode: true },
+          { id: 'lu8_3', unitLabel: 'U8 Dictation 填空', speak: 'I bought a new green bicycle yesterday and rode it to the park.', prompt: '🎧 聽句子填空：I bought a new green _____ yesterday.', sub: 'Practice 1C / 聽寫填空', word: 'bicycle', choices: ['bicycle', 'basketball', 'breakfast', 'backpack'], choiceMode: true },
+          { id: 'lu8_4', unitLabel: 'U8 Practice 2 對話', speak: 'How was your weekend, Jack? It was exciting! My family drove up the tall mountain and went skiing all day Saturday.', prompt: '🎧 聽對話理解：Jack 星期六在山上做什麼？', sub: 'Practice 2：延伸對話理解', word: 'Went skiing', choices: ['Went skiing', 'Went fishing', 'Rode a bicycle', 'Went shopping'], choiceMode: true },
+          { id: 'lu8_5', unitLabel: 'U8 Practice 3 是非', speak: 'On Sunday morning, we went fishing at the river and caught three big fish!', prompt: '🎧 是非題：They caught three fish at the river.', sub: 'Practice 3：判斷 True 或 False', word: 'True (正確)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu8_6', unitLabel: 'U8 Quiz 測驗', speak: 'Put on your warm coat and helmet! The snow on the mountain is deep and smooth today.', prompt: '🎧 Quiz：他們準備去從事哪一項活動？', sub: 'Quiz D：聽辨活動情境', word: 'Skiing', choices: ['Skiing', 'Fishing', 'Surfing', 'Basketball'], choiceMode: true }
         ],
         l_u9: [
-          { id: 'lu9_1', unitLabel: 'Listening U9 #1', speak: 'Did you score in the basketball game? Yes, I scored ten points for my team!', prompt: '🎧 聽語音：他在籃球賽得了幾分？', sub: 'Passage 1: Did You Score?', word: '10 points', choices: ['10 points', '8 points', '12 points', '6 points'], choiceMode: true },
-          { id: 'lu9_2', unitLabel: 'Listening U9 #2', speak: 'Hooray! Our team won the game today!', prompt: '🎧 聽語音：他們的隊伍今天結果如何？', sub: '關鍵字：team, win', word: 'Won the game', choices: ['Won the game', 'Lost the game', 'Missed the game', 'Stopped the game'], choiceMode: true },
-          { id: 'lu9_3', unitLabel: 'Listening U9 #3', speak: 'I did not play well today, so we did not win. We do not want to lose next time.', prompt: '🎧 聽語音：他為什麼覺得表現不好？', sub: 'Passage 2: I Didn\'t Play Well', word: 'They did not win', choices: ['They did not win', 'He lost his ball', 'The game rained out', 'He forgot his shoes'], choiceMode: true },
-          { id: 'lu9_4', unitLabel: 'Listening U9 #4', speak: 'The final score was twenty to eighteen. Our basketball team worked hard.', prompt: '🎧 聽語音：最後的比數是多少？', sub: '關鍵字：score, basketball, team', word: '20 to 18', choices: ['20 to 18', '20 to 16', '18 to 15', '22 to 18'], choiceMode: true },
-          { id: 'lu9_5', unitLabel: 'Listening U9 #5', speak: 'How often do you go to basketball practice? I go twice a week.', prompt: '🎧 聽語音：他多久去練一次籃球？', sub: 'Passage 3: How Often Do You Go?', word: 'Twice a week', choices: ['Twice a week', 'Every day', 'Once a week', 'Once a month'], choiceMode: true },
-          { id: 'lu9_6', unitLabel: 'Listening U9 #6', speak: 'Even if we lose, playing together as a team is the best part.', prompt: '🎧 聽語音：就算輸了，最重要的是什麼？', sub: '關鍵字：lose, team', word: 'Playing as a team', choices: ['Playing as a team', 'Scoring alone', 'Getting a prize', 'Going home early'], choiceMode: true }
+          { id: 'lu9_1', unitLabel: 'U9 Warm-Up 回應', speak: 'How often do you go to basketball practice?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'I go twice a week.', choices: ['I go twice a week.', 'It is Room 215.', 'I want some soup.', 'It is sunny today.'], choiceMode: true },
+          { id: 'lu9_2', unitLabel: 'U9 Practice 1 選字', speak: 'Our basketball team practiced hard and won the big game!', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'basketball', choices: ['basketball', 'baseball', 'bicycle', 'breakfast'], choiceMode: true },
+          { id: 'lu9_3', unitLabel: 'U9 Dictation 填空', speak: 'Did you score in the game? Yes, I scored ten points for my team!', prompt: '🎧 聽對話填空：Did you _____ in the game?', sub: 'Practice 1C / 聽寫填空', word: 'score', choices: ['score', 'store', 'sleep', 'study'], choiceMode: true },
+          { id: 'lu9_4', unitLabel: 'U9 Practice 2 對話', speak: 'Did your team win today, Leo? No, I did not play well, and we lost twenty to eighteen. We will practice more so we do not lose next time.', prompt: '🎧 聽對話理解：今天比賽最後的結果如何？', sub: 'Practice 2：延伸對話理解', word: 'They lost 20 to 18', choices: ['They lost 20 to 18', 'They won 20 to 18', 'They did not play', 'They won 10 to 8'], choiceMode: true },
+          { id: 'lu9_5', unitLabel: 'U9 Practice 3 是非', speak: 'Hooray! We won! Every player on our team passed the ball well and helped us win.', prompt: '🎧 是非題：Their team lost the game.', sub: 'Practice 3：判斷 True 或 False', word: 'False (錯誤)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu9_6', unitLabel: 'U9 Quiz 測驗', speak: 'Great job, team! Keep passing the ball, watch the score, and play together in the second half.', prompt: '🎧 Quiz：請問說話的人最可能是誰？', sub: 'Quiz D：聽辨說話者身分', word: 'A coach', choices: ['A coach', 'A farmer', 'A chef', 'A shop clerk'], choiceMode: true }
         ],
         l_u10: [
-          { id: 'lu10_1', unitLabel: 'Listening U10 #1', speak: 'When is the party? It is on Friday afternoon at four o\'clock.', prompt: '🎧 聽語音：派對是在什麼時候？', sub: 'Passage 1: When Is the Party?', word: 'Friday at 4 PM', choices: ['Friday at 4 PM', 'Saturday at 4 PM', 'Friday at 2 PM', 'Sunday at 3 PM'], choiceMode: true },
-          { id: 'lu10_2', unitLabel: 'Listening U10 #2', speak: 'Please read your invitation. It says to wear a superhero costume.', prompt: '🎧 聽語音：邀請卡上寫要穿什麼服裝？', sub: '關鍵字：invitation, costume', word: 'Superhero costume', choices: ['Superhero costume', 'Pirate costume', 'Robot costume', 'Animal costume'], choiceMode: true },
-          { id: 'lu10_3', unitLabel: 'Listening U10 #3', speak: 'I am so excited! We are going to decorate the living room with balloons.', prompt: '🎧 聽語音：他們要用什麼來佈置客廳？', sub: 'Passage 2: I\'m So Excited!', word: 'Balloons', choices: ['Balloons', 'Flowers', 'Lights', 'Posters'], choiceMode: true },
-          { id: 'lu10_4', unitLabel: 'Listening U10 #4', speak: 'I bought a nice present for my friend. It is wrapped in yellow paper.', prompt: '🎧 聽語音：禮物是用什麼顏色的紙包起來的？', sub: '關鍵字：present', word: 'Yellow paper', choices: ['Yellow paper', 'Blue paper', 'Pink paper', 'Green paper'], choiceMode: true },
-          { id: 'lu10_5', unitLabel: 'Listening U10 #5', speak: 'Guess what! The costume party is at my house in the backyard.', prompt: '🎧 聽語音：裝扮派對辦在哪裡？', sub: 'Passage 3: Guess What!', word: 'In the backyard', choices: ['In the backyard', 'At the park', 'At school', 'In the mall'], choiceMode: true },
-          { id: 'lu10_6', unitLabel: 'Listening U10 #6', speak: 'Do not forget to bring your invitation to enter the party.', prompt: '🎧 聽語音：提醒大家進場要記得帶什麼？', sub: '關鍵字：invitation, party', word: 'Invitation', choices: ['Invitation', 'Umbrella', 'Ruler', 'Ticket'], choiceMode: true }
+          { id: 'lu10_1', unitLabel: 'U10 Warm-Up 回應', speak: 'When is your birthday party?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'It is on Saturday at three.', choices: ['It is on Saturday at three.', 'I have a baby brother.', 'We won the game!', 'It is on the desk.'], choiceMode: true },
+          { id: 'lu10_2', unitLabel: 'U10 Practice 1 選字', speak: 'Please bring your party invitation and wear a fun costume.', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'invitation', choices: ['invitation', 'interesting', 'ice cream', 'island'], choiceMode: true },
+          { id: 'lu10_3', unitLabel: 'U10 Dictation 填空', speak: 'I am so excited! Let us decorate the room with colorful balloons.', prompt: '🎧 聽句子填空：Let us _____ the room with balloons.', sub: 'Practice 1C / 聽寫填空', word: 'decorate', choices: ['decorate', 'delicious', 'dessert', 'different'], choiceMode: true },
+          { id: 'lu10_4', unitLabel: 'U10 Practice 2 對話', speak: 'Guess what! I am having a superhero costume party in my backyard on Friday at four. Oh, I will bring a nice present for you!', prompt: '🎧 聽對話理解：這場裝扮派對辦在哪裡？', sub: 'Practice 2：延伸對話筆記', word: 'In the backyard', choices: ['In the backyard', 'At the mall', 'In the classroom', 'At the river'], choiceMode: true },
+          { id: 'lu10_5', unitLabel: 'U10 Practice 3 是非', speak: 'I wrapped a nice present in yellow paper for Mia\'s costume party. I am going to wear a pirate costume!', prompt: '🎧 是非題：The speaker will wear a pirate costume.', sub: 'Practice 3：判斷 True 或 False', word: 'True (正確)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu10_6', unitLabel: 'U10 Quiz 測驗', speak: 'Thank you all for coming to my party! Before we open the presents, let us take a photo in our costumes.', prompt: '🎧 Quiz：他們在拆禮物之前要先做什麼？', sub: 'Quiz D：事件順序理解', word: 'Take a photo', choices: ['Take a photo', 'Decorate the room', 'Write invitations', 'Go home'], choiceMode: true }
         ],
         l_u11: [
-          { id: 'lu11_1', unitLabel: 'Listening U11 #1', speak: 'Is it sunny outside? No, it is cloudy right now.', prompt: '🎧 聽語音：外面現在的天氣怎麼樣？', sub: 'Passage 1: Is it Sunny?', word: 'Cloudy', choices: ['Cloudy', 'Sunny', 'Snowy', 'Windy'], choiceMode: true },
-          { id: 'lu11_2', unitLabel: 'Listening U11 #2', speak: 'Take an umbrella with you. I think it is going to rain soon.', prompt: '🎧 聽語音：為什麼要帶雨傘出門？', sub: '關鍵字：rain', word: 'Going to rain', choices: ['Going to rain', 'Very sunny', 'Too hot', 'Heavy snow'], choiceMode: true },
-          { id: 'lu11_3', unitLabel: 'Listening U11 #3', speak: 'Stay inside! There is loud thunder and bright lightning in the sky.', prompt: '🎧 聽語音：為什麼要待在室內？', sub: 'Passage 2: Thunder and Lightning', word: 'Thunder & lightning', choices: ['Thunder & lightning', 'Sunny & hot', 'Snow & ice', 'Cool & fine'], choiceMode: true },
-          { id: 'lu11_4', unitLabel: 'Listening U11 #4', speak: 'Yesterday was rainy, but today the weather is fine and sunny!', prompt: '🎧 聽語音：今天的天氣如何？', sub: '關鍵字：fine, sunny', word: 'Fine and sunny', choices: ['Fine and sunny', 'Rainy and cold', 'Cloudy and dark', 'Stormy'], choiceMode: true },
-          { id: 'lu11_5', unitLabel: 'Listening U11 #5', speak: 'We cannot have our picnic because of the rain. That is too bad.', prompt: '🎧 聽語音：為什麼不能去野餐？', sub: 'Passage 3: That\'s Too Bad', word: 'Because of the rain', choices: ['Because of the rain', 'Too cold', 'No food', 'Forgot the map'], choiceMode: true },
-          { id: 'lu11_6', unitLabel: 'Listening U11 #6', speak: 'Look at the dark clouds. First we saw lightning, then we heard thunder.', prompt: '🎧 聽語音：他們先看到什麼？', sub: '關鍵字：lightning', word: 'Lightning', choices: ['Lightning', 'A rainbow', 'Snowflakes', 'Sunshine'], choiceMode: true }
+          { id: 'lu11_1', unitLabel: 'U11 Warm-Up 回應', speak: 'How is the weather outside today?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'It is fine and sunny.', choices: ['It is fine and sunny.', 'I am ten years old.', 'I scored ten points.', 'Let us look at books.'], choiceMode: true },
+          { id: 'lu11_2', unitLabel: 'U11 Practice 1 選字', speak: 'Stay inside! There is loud thunder and bright lightning in the sky.', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'lightning', choices: ['lightning', 'listening', 'library', 'living room'], choiceMode: true },
+          { id: 'lu11_3', unitLabel: 'U11 Dictation 填空', speak: 'Is it sunny outside? No, the sky is gray and cloudy right now.', prompt: '🎧 聽對話填空：No, the sky is gray and _____.', sub: 'Practice 1C / 聽寫填空', word: 'cloudy', choices: ['cloudy', 'clean', 'classroom', 'costume'], choiceMode: true },
+          { id: 'lu11_4', unitLabel: 'U11 Practice 2 對話', speak: 'Can we have our picnic in the park today? Oh, that is too bad! It is starting to rain, and I hear thunder.', prompt: '🎧 聽對話理解：為什麼他們不能去公園野餐？', sub: 'Practice 2：延伸對話理解', word: 'It is starting to rain', choices: ['It is starting to rain', 'It is too sunny', 'They forgot the food', 'The park is closed'], choiceMode: true },
+          { id: 'lu11_5', unitLabel: 'U11 Practice 3 是非', speak: 'Yesterday was rainy and cloudy, but today the sky is blue and the weather is fine and sunny!', prompt: '🎧 是非題：Today is rainy and cloudy.', sub: 'Practice 3：判斷 True 或 False', word: 'False (錯誤)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu11_6', unitLabel: 'U11 Quiz 測驗', speak: 'Good morning! Expect heavy rain and lightning this morning, but by afternoon the weather will be fine and sunny.', prompt: '🎧 Quiz：今天下午的天氣會變得如何？', sub: 'Quiz D：天氣預報理解', word: 'Fine and sunny', choices: ['Fine and sunny', 'Heavy rain', 'Thunder and lightning', 'Snowy and cold'], choiceMode: true }
         ],
         l_u12: [
-          { id: 'lu12_1', unitLabel: 'Listening U12 #1', speak: 'Are you doing anything for vacation? Yes, we will fly on an airplane to the beach.', prompt: '🎧 聽語音：他們假期要搭什麼交通工具去海邊？', sub: 'Passage 1: Are You Doing Anything?', word: 'An airplane', choices: ['An airplane', 'A train', 'A bus', 'A boat'], choiceMode: true },
-          { id: 'lu12_2', unitLabel: 'Listening U12 #2', speak: 'We are going to stay in a big hotel near the ocean.', prompt: '🎧 聽語音：他們要去住在哪裡？', sub: '關鍵字：hotel', word: 'A hotel by the ocean', choices: ['A hotel by the ocean', 'A tent in the forest', 'A cabin on a hill', 'Grandma\'s house'], choiceMode: true },
-          { id: 'lu12_3', unitLabel: 'Listening U12 #3', speak: 'Have fun! My brother wants to surf on the big waves every day.', prompt: '🎧 聽語音：哥哥假期每天想做什麼？', sub: 'Passage 2: Have Fun!', word: 'Surf', choices: ['Surf', 'Ski', 'Fish', 'Skate'], choiceMode: true },
-          { id: 'lu12_4', unitLabel: 'Listening U12 #4', speak: 'In the winter vacation, our family loves going sledding down the snowy hill.', prompt: '🎧 聽語音：寒假時全家喜歡去玩什麼？', sub: '關鍵字：vacation, sledding', word: 'Sledding', choices: ['Sledding', 'Surfing', 'Camping', 'Hiking'], choiceMode: true },
-          { id: 'lu12_5', unitLabel: 'Listening U12 #5', speak: 'Stand by the blue hotel pool, and I will paint you on my sketchbook!', prompt: '🎧 聽語音：說話的人打算做什麼？', sub: 'Passage 3: I Will Paint You', word: 'Paint a picture', choices: ['Paint a picture', 'Take a photo', 'Buy a postcard', 'Build a sandcastle'], choiceMode: true },
-          { id: 'lu12_6', unitLabel: 'Listening U12 #6', speak: 'I love my vacation! I can surf in the morning and paint in the afternoon.', prompt: '🎧 聽語音：他下午計畫做什麼？', sub: '關鍵字：vacation, surf, paint', word: 'Paint', choices: ['Paint', 'Surf', 'Fly an airplane', 'Go sledding'], choiceMode: true }
+          { id: 'lu12_1', unitLabel: 'U12 Warm-Up 回應', speak: 'Are you doing anything special for vacation?', prompt: '🎧 聽問句，選出最恰當的英文回應：', sub: 'Warm-Up B：關鍵對話回應', word: 'Yes, we will fly to the beach!', choices: ['Yes, we will fly to the beach!', 'No, it is cloudy today.', 'My teacher is Mrs. Green.', 'I brush my teeth at seven.'], choiceMode: true },
+          { id: 'lu12_2', unitLabel: 'U12 Practice 1 選字', speak: 'In winter vacation, our family loves going sledding down the snowy hill.', prompt: '🎧 聽句子，選出你聽到的關鍵單字：', sub: 'Practice 1A：聽音圈字', word: 'sledding', choices: ['sledding', 'sleeping', 'shopping', 'studying'], choiceMode: true },
+          { id: 'lu12_3', unitLabel: 'U12 Dictation 填空', speak: 'We will take an airplane and stay at a big hotel by the sea.', prompt: '🎧 聽句子填空：We will stay at a big _____ by the sea.', sub: 'Practice 1C / 聽寫填空', word: 'hotel', choices: ['hotel', 'horse', 'house', 'hobby'], choiceMode: true },
+          { id: 'lu12_4', unitLabel: 'U12 Practice 2 對話', speak: 'Have fun on your vacation, Amy! Thanks! My brother wants to surf on the ocean waves, and I will paint pictures by the beach.', prompt: '🎧 聽對話理解：Amy 的哥哥假期想做什麼？', sub: 'Practice 2：延伸對話理解', word: 'Surf on the waves', choices: ['Surf on the waves', 'Paint pictures', 'Go sledding', 'Go fishing'], choiceMode: true },
+          { id: 'lu12_5', unitLabel: 'U12 Practice 3 是非', speak: 'Stand right by the blue hotel pool, and I will paint you on my sketchbook!', prompt: '🎧 是非題：The speaker wants to paint a picture of their friend.', sub: 'Practice 3：判斷 True 或 False', word: 'True (正確)', choices: ['True (正確)', 'False (錯誤)'], choiceMode: true },
+          { id: 'lu12_6', unitLabel: 'U12 Quiz 測驗', speak: 'Attention passengers: our airplane to Sunny Island is ready for boarding. Have a wonderful vacation!', prompt: '🎧 Quiz：這段廣播最可能出現在哪裡？', sub: 'Quiz D：聽辨場所情境', word: 'At an airport', choices: ['At an airport', 'At a hotel pool', 'At a food court', 'In a classroom'], choiceMode: true }
         ]
       };
       function getRequiredExp(level) {
@@ -1271,8 +1279,40 @@
       // 3. Dual-Layer Pronunciation
       // ==========================================
       let fallbackAudio = null;
+      const SPEECH_RATE_KEY = 'vocab_hero_speech_rate_v1';
 
-      function speakWord(text, rate = 0.9) {
+      function getSelectedSpeechRate() {
+        const sel = document.getElementById('speechRateSelect');
+        if (sel) {
+          const val = parseFloat(sel.value);
+          if (!isNaN(val) && val >= 0.3 && val <= 1.2) return val;
+        }
+        try {
+          const saved = parseFloat(localStorage.getItem(SPEECH_RATE_KEY));
+          if (!isNaN(saved) && saved >= 0.3 && saved <= 1.2) return saved;
+        } catch (e) {}
+        return 0.7;
+      }
+
+      function initSpeechRateControl() {
+        const sel = document.getElementById('speechRateSelect');
+        if (!sel) return;
+        try {
+          const saved = localStorage.getItem(SPEECH_RATE_KEY);
+          if (saved && Array.from(sel.options).some(o => o.value === saved)) {
+            sel.value = saved;
+          }
+        } catch (e) {}
+        sel.addEventListener('change', () => {
+          try { localStorage.setItem(SPEECH_RATE_KEY, sel.value); } catch (e) {}
+          if (state && state.currentItem) {
+            speakWord(state.currentItem.speak || state.currentItem.word, getSelectedSpeechRate());
+          }
+        });
+      }
+
+      function speakWord(text, rate) {
+        const effectiveRate = typeof rate === 'number' ? rate : getSelectedSpeechRate();
         const label = document.getElementById('pronounceLabel');
         if (label) label.textContent = '播放中...';
         const resetLabel = () => {
@@ -1286,28 +1326,29 @@
             window.speechSynthesis.cancel();
             const utter = new SpeechSynthesisUtterance(text);
             utter.lang = 'en-US';
-            utter.rate = rate;
+            utter.rate = effectiveRate;
             const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
             if (enVoice) utter.voice = enVoice;
             let ended = false;
             utter.onend = () => { ended = true; resetLabel(); };
-            utter.onerror = () => { if (!ended) playFallbackAudio(text, resetLabel); };
+            utter.onerror = () => { if (!ended) playFallbackAudio(text, resetLabel, effectiveRate); };
             window.speechSynthesis.speak(utter);
             setTimeout(() => {
               if (!ended && !window.speechSynthesis.speaking) {
-                playFallbackAudio(text, resetLabel);
+                playFallbackAudio(text, resetLabel, effectiveRate);
               }
             }, 350);
             return;
           }
         } catch (e) {}
-        playFallbackAudio(text, resetLabel);
+        playFallbackAudio(text, resetLabel, effectiveRate);
       }
 
-      function playFallbackAudio(text, cb) {
+      function playFallbackAudio(text, cb, rate = 0.7) {
         try {
           if (!fallbackAudio) fallbackAudio = new Audio();
           fallbackAudio.src = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(text) + '&type=2';
+          fallbackAudio.playbackRate = Math.max(0.5, Math.min(1.2, rate));
           fallbackAudio.play().then(() => cb && cb()).catch(() => cb && cb());
         } catch (e) {
           if (cb) cb();
@@ -1751,7 +1792,7 @@
         const isTileVocab = !isChoice && state.island === 'vocab';
         const opts = item.choices ? [...item.choices].sort(() => Math.random() - 0.5) : ['a', 'an', 'some'];
         document.getElementById('wordLengthHint').textContent = isChoice
-          ? (state.island === 'listening' ? '聽語音四選一' : item.choices ? '選擇正確答案' : '選擇 a / an / some')
+          ? (state.island === 'listening' ? (opts.length === 2 ? '聽語音是非題 (T / F)' : '聽語音四選一') : item.choices ? '選擇正確答案' : '選擇 a / an / some')
           : `${item.word.length} 個字母`;
 
         const choiceRow = document.getElementById('choiceRow');
@@ -1766,13 +1807,14 @@
           renderLetterPool();
         }
         if (isChoice) {
-          choiceRow.className = `flex-1 grid gap-2 ${opts.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'}`;
+          const hasLongChoice = opts.some(o => o.length > 14);
+          choiceRow.className = `flex-1 grid gap-2 ${opts.length === 2 || hasLongChoice ? 'grid-cols-2' : opts.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'}`;
           choiceRow.innerHTML = '';
           opts.forEach(opt => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.setAttribute('data-choice', opt);
-            btn.className = 'choice-opt-btn py-3 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 border-2 border-slate-600 text-base sm:text-lg font-black text-white transition disabled:opacity-40';
+            btn.className = `choice-opt-btn py-3 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border-2 border-slate-600 ${hasLongChoice ? 'text-sm sm:text-base' : 'text-base sm:text-lg'} font-black text-white transition disabled:opacity-40`;
             btn.textContent = opt;
             choiceRow.appendChild(btn);
           });
@@ -1801,6 +1843,8 @@
         document.getElementById('btnAttack').disabled = !enabled;
         document.getElementById('btnPronounce').disabled = !enabled;
         document.getElementById('btnSlowSpeak').disabled = !enabled;
+        const rateSel = document.getElementById('speechRateSelect');
+        if (rateSel) rateSel.disabled = !enabled;
         document.getElementById('btnTileBackspace').disabled = !enabled;
         document.getElementById('btnTileClear').disabled = !enabled;
         document.querySelectorAll('.choice-opt-btn').forEach(btn => { btn.disabled = !enabled; });
@@ -1867,7 +1911,7 @@
                 showCurrentPrompt();
                 renderHUD();
                 if (!state.currentItem.choiceMode && state.island !== 'vocab') inputEl.focus();
-                if (document.getElementById('autoSpeakToggle').checked) {
+                if (document.getElementById('autoSpeakToggle').checked || state.island === 'listening') {
                   speakWord(state.currentItem.speak || state.currentItem.word);
                 }
               }, 500);
@@ -3175,11 +3219,13 @@
         renderLetterBoxes();
       });
 
+      initSpeechRateControl();
       document.getElementById('btnPronounce').addEventListener('click', () => {
-        if (state.currentItem) speakWord(state.currentItem.speak || state.currentItem.word, 0.9);
+        if (state.currentItem) speakWord(state.currentItem.speak || state.currentItem.word, getSelectedSpeechRate());
       });
       document.getElementById('btnSlowSpeak').addEventListener('click', () => {
-        if (state.currentItem) speakWord(state.currentItem.speak || state.currentItem.word, 0.62);
+        const slowerRate = Math.max(0.3, Number((getSelectedSpeechRate() - 0.2).toFixed(2)));
+        if (state.currentItem) speakWord(state.currentItem.speak || state.currentItem.word, slowerRate);
       });
 
       document.getElementById('btnRestartTop').addEventListener('click', () => startStage(state.island, state.unit));
