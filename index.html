@@ -39,7 +39,7 @@
         <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xl">🗺️</span>
         <div>
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-amber-300 leading-tight">勇者冒險雙島 RPG</h1>
-          <p class="text-[11px] text-slate-400">單字島 × 文法島・經驗值與裝備共同累積</p>
+          <p class="text-[11px] text-slate-400">單字島 × 文法島 × 聽力島・經驗值與裝備獨立累積</p>
         </div>
       </div>
 
@@ -160,11 +160,14 @@
       </div>
 
       <div class="absolute bottom-3 left-3 right-3 flex justify-center gap-3 pointer-events-auto">
-        <button id="btnFocusVocab" type="button" class="px-4 py-2 rounded-xl bg-sky-600/90 hover:bg-sky-500 border-2 border-sky-300 text-white font-black text-xs sm:text-sm shadow-lg backdrop-blur transition">
+        <button id="btnFocusVocab" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl bg-sky-600/90 hover:bg-sky-500 border-2 border-sky-300 text-white font-black text-xs sm:text-sm shadow-lg backdrop-blur transition">
           🏝️ 單字島
         </button>
-        <button id="btnFocusGrammar" type="button" class="px-4 py-2 rounded-xl bg-slate-900/85 hover:bg-orange-600/90 border-2 border-orange-500/60 text-orange-200 font-black text-xs sm:text-sm shadow-lg backdrop-blur transition">
+        <button id="btnFocusGrammar" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900/85 hover:bg-orange-600/90 border-2 border-orange-500/60 text-orange-200 font-black text-xs sm:text-sm shadow-lg backdrop-blur transition">
           🌋 文法島
+        </button>
+        <button id="btnFocusListening" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900/85 hover:bg-emerald-600/90 border-2 border-emerald-500/60 text-emerald-200 font-black text-xs sm:text-sm shadow-lg backdrop-blur transition">
+          🎧 聽力島
         </button>
       </div>
     </div>
@@ -239,6 +242,20 @@
         <button type="button" data-gunit="u6" class="g-unit-tab px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-bold transition">U6 介系詞/祈使句</button>
       </div>
       <div id="grammarLessonGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
+    </div>
+
+    <div id="islandPanelListening" class="hidden rounded-2xl p-4 bg-gradient-to-b from-emerald-950/75 to-slate-900/95 border-2 border-emerald-500/50 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🎧</span>
+          <div>
+            <h3 class="text-lg font-black text-emerald-300">聽力島 — Building Skills for Listening 1</h3>
+            <p class="text-xs text-slate-400">音波妖精、迴聲史萊姆與迷音塞壬王駐守（先聽語音再選答案！）</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">12 個聽力關卡</span>
+      </div>
+      <div id="listeningUnitGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
     </div>
   </section>
 
@@ -354,10 +371,15 @@
           <div id="subPrompt" class="hidden text-xs sm:text-sm text-orange-300 font-semibold mt-1"></div>
         </div>
 
-        <button id="btnPronounce" type="button" class="w-full sm:w-auto px-5 py-2.5 sm:py-3 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-900/40 transition flex items-center justify-center gap-2 disabled:opacity-40">
-          <span class="text-xl">🔊</span>
-          <span id="pronounceLabel">聽發音</span>
-        </button>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+          <button id="btnPronounce" type="button" class="flex-1 sm:flex-none px-5 py-2.5 sm:py-3 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-900/40 transition flex items-center justify-center gap-2 disabled:opacity-40">
+            <span class="text-xl">🔊</span>
+            <span id="pronounceLabel">聽發音</span>
+          </button>
+          <button id="btnSlowSpeak" type="button" class="hidden px-3.5 py-2.5 sm:py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-1 disabled:opacity-40" title="慢速再聽一次">
+            <span>🐢</span><span>慢速</span>
+          </button>
+        </div>
       </div>
 
       <!-- Neutral Letter Slots -->
@@ -479,6 +501,7 @@
         <div class="flex items-center gap-2">
           <button id="tabBookVocab" type="button" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold">🏝️ 單字</button>
           <button id="tabBookGrammar" type="button" class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs font-bold">🌋 文法</button>
+          <button id="tabBookListening" type="button" class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs font-bold">🎧 聽力</button>
           <button id="btnCloseBook" type="button" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-bold">✕</button>
         </div>
       </div>
@@ -950,6 +973,129 @@
         name: '混沌獅鷲王 BOSS', color: '#d97706', stroke: '#fef08a', exp: 140, shape: 'griffin', isBoss: true
       };
 
+      const LISTENING_ENEMIES = [
+        { name: '音波妖精', color: '#10b981', stroke: '#a7f3d0', exp: 40, shape: 'wisp', isBoss: false },
+        { name: '迴聲史萊姆', color: '#14b8a6', stroke: '#99f6e4', exp: 45, shape: 'slime', isBoss: false },
+        { name: '風鈴蝙蝠', color: '#34d399', stroke: '#d1fae5', exp: 45, shape: 'bat', isBoss: false },
+        { name: '共鳴魔像', color: '#0f766e', stroke: '#5eead4', exp: 55, shape: 'golem', isBoss: false }
+      ];
+      const LISTENING_BOSS = {
+        name: '迷音塞壬王 BOSS', color: '#059669', stroke: '#fde047', exp: 150, shape: 'boss', isBoss: true
+      };
+
+      const LISTENING_UNITS = [
+        { key: 'l_u1', num: 1, title: 'U1 My First Day at School', desc: 'desk, book, ruler, classroom, calendar｜開學第一天' },
+        { key: 'l_u2', num: 2, title: 'U2 My Day', desc: 'brush, go to bed, pajamas, wake up, walk to school｜我的一天' },
+        { key: 'l_u3', num: 3, title: 'U3 All of Us', desc: 'parents, brother, family, grandmother, baby｜我們一家人' },
+        { key: 'l_u4', num: 4, title: 'U4 At School', desc: 'study, science, interesting, schedule, math｜學校生活' },
+        { key: 'l_u5', num: 5, title: 'U5 On the Farm', desc: 'animal, run, ride, sleep, farmer｜在農場裡' },
+        { key: 'l_u6', num: 6, title: 'U6 What Do You Want to Eat?', desc: 'plate, delicious, soup, dessert, salad｜想吃什麼呢' },
+        { key: 'l_u7', num: 7, title: 'U7 Let\'s Go Shopping!', desc: 'clothing store, buy, shoe store, food court, money｜一起去逛街' },
+        { key: 'l_u8', num: 8, title: 'U8 Weekends Are Fun', desc: 'river, fishing, bicycle, mountain, skiing｜週末真有趣' },
+        { key: 'l_u9', num: 9, title: 'U9 We Won!', desc: 'team, score, win, basketball, lose｜我們贏了' },
+        { key: 'l_u10', num: 10, title: 'U10 My Party!', desc: 'present, invitation, costume, party, decorate｜我的派對' },
+        { key: 'l_u11', num: 11, title: 'U11 How Is the Weather?', desc: 'cloudy, lightning, fine, rain, sunny｜天氣如何' },
+        { key: 'l_u12', num: 12, title: 'U12 Vacation Time', desc: 'airplane, surf, hotel, vacation, sledding, paint｜假期時間' }
+      ];
+
+      const LISTENING_BANKS = {
+        l_u1: [
+          { id: 'lu1_1', unitLabel: 'Listening U1 #1', speak: 'Hi, I am Amy. Good to meet you on our first day at school.', prompt: '🎧 聽語音：說話的人叫什麼名字？', sub: 'Passage 1: Good to Meet You', word: 'Amy', choices: ['Amy', 'Anna', 'Emma', 'May'], choiceMode: true },
+          { id: 'lu1_2', unitLabel: 'Listening U1 #2', speak: 'Please put your book and ruler on the desk.', prompt: '🎧 聽語音：要把書和尺放在哪裡？', sub: '關鍵字：desk, book, ruler', word: 'On the desk', choices: ['On the desk', 'In the bag', 'By the window', 'Under the chair'], choiceMode: true },
+          { id: 'lu1_3', unitLabel: 'Listening U1 #3', speak: 'Excuse me, where is my class? Oh, your classroom is next to the library.', prompt: '🎧 聽語音：她的教室在哪裡？', sub: 'Passage 2: Where Is My Class?', word: 'Next to the library', choices: ['Next to the library', 'Near the playground', 'Behind the gym', 'On the roof'], choiceMode: true },
+          { id: 'lu1_4', unitLabel: 'Listening U1 #4', speak: 'Look at the big calendar on the wall. Today is September first.', prompt: '🎧 聽語音：牆上的日曆顯示今天是幾月幾號？', sub: '關鍵字：calendar', word: 'September 1st', choices: ['September 1st', 'October 1st', 'September 10th', 'August 1st'], choiceMode: true },
+          { id: 'lu1_5', unitLabel: 'Listening U1 #5', speak: 'Welcome to Room 215. Everyone, please sit down and open your book.', prompt: '🎧 聽語音：這裡是幾號教室？', sub: 'Passage 3: Welcome to Room 215', word: 'Room 215', choices: ['Room 215', 'Room 250', 'Room 205', 'Room 125'], choiceMode: true },
+          { id: 'lu1_6', unitLabel: 'Listening U1 #6', speak: 'This is our new classroom. There is a ruler on every desk.', prompt: '🎧 聽語音：每張書桌上有什麼東西？', sub: '關鍵字：classroom, ruler', word: 'A ruler', choices: ['A ruler', 'A marker', 'An eraser', 'A calendar'], choiceMode: true }
+        ],
+        l_u2: [
+          { id: 'lu2_1', unitLabel: 'Listening U2 #1', speak: 'After school, I usually brush my teeth and do my homework.', prompt: '🎧 聽語音：放學後他通常會做什麼？', sub: 'Passage 1: What Do You Do After School?', word: 'Brush teeth & homework', choices: ['Brush teeth & homework', 'Watch TV & sleep', 'Play soccer & swim', 'Cook dinner & read'], choiceMode: true },
+          { id: 'lu2_2', unitLabel: 'Listening U2 #2', speak: 'I wake up at seven o\'clock every weekday morning.', prompt: '🎧 聽語音：他平日早上幾點起床？', sub: '關鍵字：wake up', word: '7:00 AM', choices: ['7:00 AM', '6:30 AM', '7:30 AM', '8:00 AM'], choiceMode: true },
+          { id: 'lu2_3', unitLabel: 'Listening U2 #3', speak: 'Tell me about your day. Do you take the bus or walk to school?', prompt: '🎧 聽語音：這句話是在問對方怎麼去哪裡？', sub: 'Passage 2: Tell Me About Your Day', word: 'Go to school', choices: ['Go to school', 'Go to bed', 'Go to the park', 'Go to the store'], choiceMode: true },
+          { id: 'lu2_4', unitLabel: 'Listening U2 #4', speak: 'I put on my blue pajamas and go to bed at nine thirty.', prompt: '🎧 聽語音：他穿上什麼顏色的睡衣？', sub: '關鍵字：pajamas, go to bed', word: 'Blue pajamas', choices: ['Blue pajamas', 'Green pajamas', 'Yellow pajamas', 'Red pajamas'], choiceMode: true },
+          { id: 'lu2_5', unitLabel: 'Listening U2 #5', speak: 'On weekends, I skateboard with my best friend Leo at the park.', prompt: '🎧 聽語音：週末他和誰一起玩滑板？', sub: 'Passage 3: Who Do You Skateboard With?', word: 'Leo', choices: ['Leo', 'Max', 'Sam', 'Tom'], choiceMode: true },
+          { id: 'lu2_6', unitLabel: 'Listening U2 #6', speak: 'First I wake up, then I brush my hair, and finally I walk to school.', prompt: '🎧 聽語音：最後一步是什麼？', sub: '關鍵字：wake up, brush, walk to school', word: 'Walk to school', choices: ['Walk to school', 'Put on pajamas', 'Go to bed', 'Wash the car'], choiceMode: true }
+        ],
+        l_u3: [
+          { id: 'lu3_1', unitLabel: 'Listening U3 #1', speak: 'Do you have any brothers or sisters? Yes, I have one older brother.', prompt: '🎧 聽語音：他有什麼兄弟姊妹？', sub: 'Passage 1: Do You Have Any Brothers or Sisters?', word: 'One older brother', choices: ['One older brother', 'Two younger sisters', 'One baby sister', 'No brothers or sisters'], choiceMode: true },
+          { id: 'lu3_2', unitLabel: 'Listening U3 #2', speak: 'There are five people in my family: my parents, my brother, my sister, and me.', prompt: '🎧 聽語音：他家總共有幾個人？', sub: '關鍵字：family, parents', word: '5 people', choices: ['5 people', '4 people', '6 people', '3 people'], choiceMode: true },
+          { id: 'lu3_3', unitLabel: 'Listening U3 #3', speak: 'Do you live with your parents? Yes, and my grandmother lives with us too.', prompt: '🎧 聽語音：除了爸媽之外，誰也跟他們住在一起？', sub: 'Passage 2: Do You Live with Your Parents?', word: 'Grandmother', choices: ['Grandmother', 'Grandfather', 'Aunt', 'Uncle'], choiceMode: true },
+          { id: 'lu3_4', unitLabel: 'Listening U3 #4', speak: 'My grandmother loves baking cookies for our whole family on Sundays.', prompt: '🎧 聽語音：奶奶每個星期天喜歡做什麼？', sub: '關鍵字：grandmother, family', word: 'Baking cookies', choices: ['Baking cookies', 'Reading books', 'Painting pictures', 'Planting flowers'], choiceMode: true },
+          { id: 'lu3_5', unitLabel: 'Listening U3 #5', speak: 'This is my baby brother. He is only six months old and sleeps a lot.', prompt: '🎧 聽語音：小弟弟現在幾個月大？', sub: 'Passage 3: This Is My Baby Brother', word: '6 months old', choices: ['6 months old', '2 months old', '1 year old', '9 months old'], choiceMode: true },
+          { id: 'lu3_6', unitLabel: 'Listening U3 #6', speak: 'My parents are very kind. They read a story to the baby every night.', prompt: '🎧 聽語音：爸媽每天晚上對小寶寶做什麼？', sub: '關鍵字：parents, baby', word: 'Read a story', choices: ['Read a story', 'Sing a song', 'Play a game', 'Watch a movie'], choiceMode: true }
+        ],
+        l_u4: [
+          { id: 'lu4_1', unitLabel: 'Listening U4 #1', speak: 'Science is my favorite subject! It is so interesting.', prompt: '🎧 聽語音：他最喜歡的科目是什麼？', sub: 'Passage 1: It\'s My Favorite!', word: 'Science', choices: ['Science', 'Math', 'History', 'Music'], choiceMode: true },
+          { id: 'lu4_2', unitLabel: 'Listening U4 #2', speak: 'I need to check my schedule. We have math before lunch.', prompt: '🎧 聽語音：午餐前要上什麼課？', sub: '關鍵字：schedule, math', word: 'Math', choices: ['Math', 'Science', 'Art', 'English'], choiceMode: true },
+          { id: 'lu4_3', unitLabel: 'Listening U4 #3', speak: 'Can you help me? I have to study for my math test tomorrow.', prompt: '🎧 聽語音：他明天有什麼考試？', sub: 'Passage 2: Can You Help Me?', word: 'Math test', choices: ['Math test', 'Science test', 'Spelling test', 'Music test'], choiceMode: true },
+          { id: 'lu4_4', unitLabel: 'Listening U4 #4', speak: 'We study science on Tuesday and Thursday afternoons.', prompt: '🎧 聽語音：什麼時候會上自然科學課？', sub: '關鍵字：study, science', word: 'Tue & Thu', choices: ['Tue & Thu', 'Mon & Wed', 'Wed & Fri', 'Mon & Fri'], choiceMode: true },
+          { id: 'lu4_5', unitLabel: 'Listening U4 #5', speak: 'Who is your favorite teacher? Mr. Brown makes every lesson interesting!', prompt: '🎧 聽語音：他最喜歡哪一位老師？', sub: 'Passage 3: Who\'s Your Favorite Teacher?', word: 'Mr. Brown', choices: ['Mr. Brown', 'Mr. Green', 'Ms. White', 'Ms. Black'], choiceMode: true },
+          { id: 'lu4_6', unitLabel: 'Listening U4 #6', speak: 'Our school schedule shows art class is right after science.', prompt: '🎧 聽語音：自然課之後是什麼課？', sub: '關鍵字：schedule, science', word: 'Art class', choices: ['Art class', 'Math class', 'PE class', 'Music class'], choiceMode: true }
+        ],
+        l_u5: [
+          { id: 'lu5_1', unitLabel: 'Listening U5 #1', speak: 'What is the farmer doing? He is feeding the cows in the barn.', prompt: '🎧 聽語音：農夫正在做什麼？', sub: 'Passage 1: What\'s the Farmer Doing?', word: 'Feeding the cows', choices: ['Feeding the cows', 'Washing the tractor', 'Picking apples', 'Painting the fence'], choiceMode: true },
+          { id: 'lu5_2', unitLabel: 'Listening U5 #2', speak: 'Look at that brown horse! It loves to run fast in the field.', prompt: '🎧 聽語音：棕色的馬喜歡做什麼？', sub: '關鍵字：run', word: 'Run fast', choices: ['Run fast', 'Sleep all day', 'Swim in the pond', 'Jump on the roof'], choiceMode: true },
+          { id: 'lu5_3', unitLabel: 'Listening U5 #3', speak: 'Do you have lots of animals? Yes, we have ten sheep and twelve chickens.', prompt: '🎧 聽語音：農場裡有幾隻綿羊？', sub: 'Passage 2: Do You Have Lots of Animals?', word: '10 sheep', choices: ['10 sheep', '12 sheep', '8 sheep', '20 sheep'], choiceMode: true },
+          { id: 'lu5_4', unitLabel: 'Listening U5 #4', speak: 'The baby pig is tired. It wants to sleep under the big tree.', prompt: '🎧 聽語音：小豬想睡在哪裡？', sub: '關鍵字：sleep', word: 'Under the tree', choices: ['Under the tree', 'In the house', 'Near the lake', 'On the grass'], choiceMode: true },
+          { id: 'lu5_5', unitLabel: 'Listening U5 #5', speak: 'Welcome to my farm! Would you like to ride a pony today?', prompt: '🎧 聽語音：主人邀請客人做什麼？', sub: 'Passage 3: Welcome to My Farm', word: 'Ride a pony', choices: ['Ride a pony', 'Milk a cow', 'Feed a duck', 'Wash a pig'], choiceMode: true },
+          { id: 'lu5_6', unitLabel: 'Listening U5 #6', speak: 'My favorite farm animal is the sheep because it is soft and cute.', prompt: '🎧 聽語音：他最喜歡哪一種農場動物？', sub: '關鍵字：animal', word: 'Sheep', choices: ['Sheep', 'Cow', 'Duck', 'Horse'], choiceMode: true }
+        ],
+        l_u6: [
+          { id: 'lu6_1', unitLabel: 'Listening U6 #1', speak: 'What do you have for breakfast? I usually have a bowl of warm soup and bread.', prompt: '🎧 聽語音：他早餐通常吃什麼？', sub: 'Passage 1: What Do You Have for Breakfast?', word: 'Soup and bread', choices: ['Soup and bread', 'Salad and fish', 'Cake and juice', 'Rice and eggs'], choiceMode: true },
+          { id: 'lu6_2', unitLabel: 'Listening U6 #2', speak: 'Please pass me a clean plate. I want some fresh green salad.', prompt: '🎧 聽語音：他請對方遞給他什麼？', sub: '關鍵字：plate, salad', word: 'A clean plate', choices: ['A clean plate', 'A big spoon', 'A sharp knife', 'A cold cup'], choiceMode: true },
+          { id: 'lu6_3', unitLabel: 'Listening U6 #3', speak: 'I am so hungry! Let us eat a big salad before the main dish.', prompt: '🎧 聽語音：他在主餐前想先吃什麼？', sub: 'Passage 2: I\'m So Hungry!', word: 'A big salad', choices: ['A big salad', 'Hot soup', 'Sweet dessert', 'Fresh fruit'], choiceMode: true },
+          { id: 'lu6_4', unitLabel: 'Listening U6 #4', speak: 'After dinner, we are having strawberry ice cream for dessert.', prompt: '🎧 聽語音：晚餐後的甜點是什麼？', sub: '關鍵字：dessert', word: 'Strawberry ice cream', choices: ['Strawberry ice cream', 'Chocolate cake', 'Apple pie', 'Fruit salad'], choiceMode: true },
+          { id: 'lu6_5', unitLabel: 'Listening U6 #5', speak: 'Tomato soup and garlic bread? That sounds delicious!', prompt: '🎧 聽語音：什麼口味的湯聽起來很美味？', sub: 'Passage 3: It Sounds Delicious!', word: 'Tomato soup', choices: ['Tomato soup', 'Chicken soup', 'Corn soup', 'Mushroom soup'], choiceMode: true },
+          { id: 'lu6_6', unitLabel: 'Listening U6 #6', speak: 'This salad is delicious! Put it on the blue plate, please.', prompt: '🎧 聽語音：沙拉要放在哪個盤子上？', sub: '關鍵字：delicious, salad, plate', word: 'Blue plate', choices: ['Blue plate', 'Red plate', 'White plate', 'Green plate'], choiceMode: true }
+        ],
+        l_u7: [
+          { id: 'lu7_1', unitLabel: 'Listening U7 #1', speak: 'First, let us look at books at the bookstore before we go to the food court.', prompt: '🎧 聽語音：他們打算先去哪裡？', sub: 'Passage 1: Let\'s Look at Books', word: 'Bookstore', choices: ['Bookstore', 'Food court', 'Shoe store', 'Clothing store'], choiceMode: true },
+          { id: 'lu7_2', unitLabel: 'Listening U7 #2', speak: 'I need to buy a new T-shirt at the clothing store.', prompt: '🎧 聽語音：他要去服飾店買什麼？', sub: '關鍵字：buy, clothing store', word: 'A T-shirt', choices: ['A T-shirt', 'New shoes', 'A cap', 'A jacket'], choiceMode: true },
+          { id: 'lu7_3', unitLabel: 'Listening U7 #3', speak: 'Do you want to go to the mall? Yes, I want to visit the shoe store.', prompt: '🎧 聽語音：他想去商場的哪一間店？', sub: 'Passage 2: Do You Want to Go to the Mall?', word: 'Shoe store', choices: ['Shoe store', 'Clothing store', 'Toy store', 'Bookstore'], choiceMode: true },
+          { id: 'lu7_4', unitLabel: 'Listening U7 #4', speak: 'I brought twenty dollars of money for lunch at the food court.', prompt: '🎧 聽語音：他帶了多少錢去美食街？', sub: '關鍵字：money, food court', word: '$20', choices: ['$20', '$12', '$30', '$15'], choiceMode: true },
+          { id: 'lu7_5', unitLabel: 'Listening U7 #5', speak: 'I know where they are! The food court is on the third floor.', prompt: '🎧 聽語音：美食街在幾樓？', sub: 'Passage 3: I Know Where They Are', word: '3rd floor', choices: ['3rd floor', '1st floor', '2nd floor', '4th floor'], choiceMode: true },
+          { id: 'lu7_6', unitLabel: 'Listening U7 #6', speak: 'Can I buy these red sneakers? Let me check how much money I have.', prompt: '🎧 聽語音：他想買什麼顏色的球鞋？', sub: '關鍵字：buy, money', word: 'Red sneakers', choices: ['Red sneakers', 'White sneakers', 'Black sneakers', 'Blue sneakers'], choiceMode: true }
+        ],
+        l_u8: [
+          { id: 'lu8_1', unitLabel: 'Listening U8 #1', speak: 'I bought a new bicycle yesterday. It is bright green.', prompt: '🎧 聽語音：他昨天買了什麼？', sub: 'Passage 1: I Bought a New Bicycle', word: 'A green bicycle', choices: ['A green bicycle', 'A blue skateboard', 'A red scooter', 'A yellow helmet'], choiceMode: true },
+          { id: 'lu8_2', unitLabel: 'Listening U8 #2', speak: 'My dad and I went fishing at the river on Saturday morning.', prompt: '🎧 聽語音：星期六早上他們去哪裡釣魚？', sub: '關鍵字：fishing, river', word: 'At the river', choices: ['At the river', 'At the beach', 'In the pool', 'At the zoo'], choiceMode: true },
+          { id: 'lu8_3', unitLabel: 'Listening U8 #3', speak: 'We went skiing on the mountain last weekend. It was exciting!', prompt: '🎧 聽語音：上週末在山上做什麼運動？', sub: 'Passage 2: It Was Exciting', word: 'Skiing', choices: ['Skiing', 'Fishing', 'Swimming', 'Skating'], choiceMode: true },
+          { id: 'lu8_4', unitLabel: 'Listening U8 #4', speak: 'Do you like riding your bicycle near the river?', prompt: '🎧 聽語音：這句話是在問哪裡騎腳踏車？', sub: '關鍵字：bicycle, river', word: 'Near the river', choices: ['Near the river', 'Up the mountain', 'Inside the mall', 'At school'], choiceMode: true },
+          { id: 'lu8_5', unitLabel: 'Listening U8 #5', speak: 'Did you have fun on the mountain? Yes, I caught three fish near the camp too.', prompt: '🎧 聽語音：他在營地附近抓到了幾條魚？', sub: 'Passage 3: Did You Have Fun?', word: '3 fish', choices: ['3 fish', '2 fish', '4 fish', '5 fish'], choiceMode: true },
+          { id: 'lu8_6', unitLabel: 'Listening U8 #6', speak: 'In winter, the tall mountain is great for skiing.', prompt: '🎧 聽語音：冬天這座高山很適合做什麼？', sub: '關鍵字：mountain, skiing', word: 'Skiing', choices: ['Skiing', 'Fishing', 'Biking', 'Sailing'], choiceMode: true }
+        ],
+        l_u9: [
+          { id: 'lu9_1', unitLabel: 'Listening U9 #1', speak: 'Did you score in the basketball game? Yes, I scored ten points for my team!', prompt: '🎧 聽語音：他在籃球賽得了幾分？', sub: 'Passage 1: Did You Score?', word: '10 points', choices: ['10 points', '8 points', '12 points', '6 points'], choiceMode: true },
+          { id: 'lu9_2', unitLabel: 'Listening U9 #2', speak: 'Hooray! Our team won the game today!', prompt: '🎧 聽語音：他們的隊伍今天結果如何？', sub: '關鍵字：team, win', word: 'Won the game', choices: ['Won the game', 'Lost the game', 'Missed the game', 'Stopped the game'], choiceMode: true },
+          { id: 'lu9_3', unitLabel: 'Listening U9 #3', speak: 'I did not play well today, so we did not win. We do not want to lose next time.', prompt: '🎧 聽語音：他為什麼覺得表現不好？', sub: 'Passage 2: I Didn\'t Play Well', word: 'They did not win', choices: ['They did not win', 'He lost his ball', 'The game rained out', 'He forgot his shoes'], choiceMode: true },
+          { id: 'lu9_4', unitLabel: 'Listening U9 #4', speak: 'The final score was twenty to eighteen. Our basketball team worked hard.', prompt: '🎧 聽語音：最後的比數是多少？', sub: '關鍵字：score, basketball, team', word: '20 to 18', choices: ['20 to 18', '20 to 16', '18 to 15', '22 to 18'], choiceMode: true },
+          { id: 'lu9_5', unitLabel: 'Listening U9 #5', speak: 'How often do you go to basketball practice? I go twice a week.', prompt: '🎧 聽語音：他多久去練一次籃球？', sub: 'Passage 3: How Often Do You Go?', word: 'Twice a week', choices: ['Twice a week', 'Every day', 'Once a week', 'Once a month'], choiceMode: true },
+          { id: 'lu9_6', unitLabel: 'Listening U9 #6', speak: 'Even if we lose, playing together as a team is the best part.', prompt: '🎧 聽語音：就算輸了，最重要的是什麼？', sub: '關鍵字：lose, team', word: 'Playing as a team', choices: ['Playing as a team', 'Scoring alone', 'Getting a prize', 'Going home early'], choiceMode: true }
+        ],
+        l_u10: [
+          { id: 'lu10_1', unitLabel: 'Listening U10 #1', speak: 'When is the party? It is on Friday afternoon at four o\'clock.', prompt: '🎧 聽語音：派對是在什麼時候？', sub: 'Passage 1: When Is the Party?', word: 'Friday at 4 PM', choices: ['Friday at 4 PM', 'Saturday at 4 PM', 'Friday at 2 PM', 'Sunday at 3 PM'], choiceMode: true },
+          { id: 'lu10_2', unitLabel: 'Listening U10 #2', speak: 'Please read your invitation. It says to wear a superhero costume.', prompt: '🎧 聽語音：邀請卡上寫要穿什麼服裝？', sub: '關鍵字：invitation, costume', word: 'Superhero costume', choices: ['Superhero costume', 'Pirate costume', 'Robot costume', 'Animal costume'], choiceMode: true },
+          { id: 'lu10_3', unitLabel: 'Listening U10 #3', speak: 'I am so excited! We are going to decorate the living room with balloons.', prompt: '🎧 聽語音：他們要用什麼來佈置客廳？', sub: 'Passage 2: I\'m So Excited!', word: 'Balloons', choices: ['Balloons', 'Flowers', 'Lights', 'Posters'], choiceMode: true },
+          { id: 'lu10_4', unitLabel: 'Listening U10 #4', speak: 'I bought a nice present for my friend. It is wrapped in yellow paper.', prompt: '🎧 聽語音：禮物是用什麼顏色的紙包起來的？', sub: '關鍵字：present', word: 'Yellow paper', choices: ['Yellow paper', 'Blue paper', 'Pink paper', 'Green paper'], choiceMode: true },
+          { id: 'lu10_5', unitLabel: 'Listening U10 #5', speak: 'Guess what! The costume party is at my house in the backyard.', prompt: '🎧 聽語音：裝扮派對辦在哪裡？', sub: 'Passage 3: Guess What!', word: 'In the backyard', choices: ['In the backyard', 'At the park', 'At school', 'In the mall'], choiceMode: true },
+          { id: 'lu10_6', unitLabel: 'Listening U10 #6', speak: 'Do not forget to bring your invitation to enter the party.', prompt: '🎧 聽語音：提醒大家進場要記得帶什麼？', sub: '關鍵字：invitation, party', word: 'Invitation', choices: ['Invitation', 'Umbrella', 'Ruler', 'Ticket'], choiceMode: true }
+        ],
+        l_u11: [
+          { id: 'lu11_1', unitLabel: 'Listening U11 #1', speak: 'Is it sunny outside? No, it is cloudy right now.', prompt: '🎧 聽語音：外面現在的天氣怎麼樣？', sub: 'Passage 1: Is it Sunny?', word: 'Cloudy', choices: ['Cloudy', 'Sunny', 'Snowy', 'Windy'], choiceMode: true },
+          { id: 'lu11_2', unitLabel: 'Listening U11 #2', speak: 'Take an umbrella with you. I think it is going to rain soon.', prompt: '🎧 聽語音：為什麼要帶雨傘出門？', sub: '關鍵字：rain', word: 'Going to rain', choices: ['Going to rain', 'Very sunny', 'Too hot', 'Heavy snow'], choiceMode: true },
+          { id: 'lu11_3', unitLabel: 'Listening U11 #3', speak: 'Stay inside! There is loud thunder and bright lightning in the sky.', prompt: '🎧 聽語音：為什麼要待在室內？', sub: 'Passage 2: Thunder and Lightning', word: 'Thunder & lightning', choices: ['Thunder & lightning', 'Sunny & hot', 'Snow & ice', 'Cool & fine'], choiceMode: true },
+          { id: 'lu11_4', unitLabel: 'Listening U11 #4', speak: 'Yesterday was rainy, but today the weather is fine and sunny!', prompt: '🎧 聽語音：今天的天氣如何？', sub: '關鍵字：fine, sunny', word: 'Fine and sunny', choices: ['Fine and sunny', 'Rainy and cold', 'Cloudy and dark', 'Stormy'], choiceMode: true },
+          { id: 'lu11_5', unitLabel: 'Listening U11 #5', speak: 'We cannot have our picnic because of the rain. That is too bad.', prompt: '🎧 聽語音：為什麼不能去野餐？', sub: 'Passage 3: That\'s Too Bad', word: 'Because of the rain', choices: ['Because of the rain', 'Too cold', 'No food', 'Forgot the map'], choiceMode: true },
+          { id: 'lu11_6', unitLabel: 'Listening U11 #6', speak: 'Look at the dark clouds. First we saw lightning, then we heard thunder.', prompt: '🎧 聽語音：他們先看到什麼？', sub: '關鍵字：lightning', word: 'Lightning', choices: ['Lightning', 'A rainbow', 'Snowflakes', 'Sunshine'], choiceMode: true }
+        ],
+        l_u12: [
+          { id: 'lu12_1', unitLabel: 'Listening U12 #1', speak: 'Are you doing anything for vacation? Yes, we will fly on an airplane to the beach.', prompt: '🎧 聽語音：他們假期要搭什麼交通工具去海邊？', sub: 'Passage 1: Are You Doing Anything?', word: 'An airplane', choices: ['An airplane', 'A train', 'A bus', 'A boat'], choiceMode: true },
+          { id: 'lu12_2', unitLabel: 'Listening U12 #2', speak: 'We are going to stay in a big hotel near the ocean.', prompt: '🎧 聽語音：他們要去住在哪裡？', sub: '關鍵字：hotel', word: 'A hotel by the ocean', choices: ['A hotel by the ocean', 'A tent in the forest', 'A cabin on a hill', 'Grandma\'s house'], choiceMode: true },
+          { id: 'lu12_3', unitLabel: 'Listening U12 #3', speak: 'Have fun! My brother wants to surf on the big waves every day.', prompt: '🎧 聽語音：哥哥假期每天想做什麼？', sub: 'Passage 2: Have Fun!', word: 'Surf', choices: ['Surf', 'Ski', 'Fish', 'Skate'], choiceMode: true },
+          { id: 'lu12_4', unitLabel: 'Listening U12 #4', speak: 'In the winter vacation, our family loves going sledding down the snowy hill.', prompt: '🎧 聽語音：寒假時全家喜歡去玩什麼？', sub: '關鍵字：vacation, sledding', word: 'Sledding', choices: ['Sledding', 'Surfing', 'Camping', 'Hiking'], choiceMode: true },
+          { id: 'lu12_5', unitLabel: 'Listening U12 #5', speak: 'Stand by the blue hotel pool, and I will paint you on my sketchbook!', prompt: '🎧 聽語音：說話的人打算做什麼？', sub: 'Passage 3: I Will Paint You', word: 'Paint a picture', choices: ['Paint a picture', 'Take a photo', 'Buy a postcard', 'Build a sandcastle'], choiceMode: true },
+          { id: 'lu12_6', unitLabel: 'Listening U12 #6', speak: 'I love my vacation! I can surf in the morning and paint in the afternoon.', prompt: '🎧 聽語音：他下午計畫做什麼？', sub: '關鍵字：vacation, surf, paint', word: 'Paint', choices: ['Paint', 'Surf', 'Fly an airplane', 'Go sledding'], choiceMode: true }
+        ]
+      };
       function getRequiredExp(level) {
         const lvl = Math.max(1, level);
         return 200 + (lvl - 1) * 140 + Math.pow(lvl - 1, 2) * 55;
@@ -1067,10 +1213,13 @@
         startBGM();
       }
 
+      const LISTENING_MEL = [523.25, 0, 659.25, 783.99, 659.25, 0, 587.33, 659.25, 523.25, 0, 392.00, 440.00, 523.25, 0, 659.25, 0];
+      const LISTENING_BAS = [130.81, 0, 196.00, 0, 146.83, 0, 196.00, 0, 130.81, 0, 174.61, 0, 196.00, 0, 130.81, 0];
+
       function startBGM() {
         if (bgmTimer) return;
         ensureAudio();
-        const intervalMs = currentBgmMode === 'boss' ? 130 : currentBgmMode === 'grammar' ? 205 : 190;
+        const intervalMs = currentBgmMode === 'boss' ? 130 : currentBgmMode === 'grammar' ? 205 : currentBgmMode === 'listening' ? 225 : 190;
         bgmTimer = setInterval(() => {
           if (!isMusicOn || state.screen !== 'game') return;
           if (currentBgmMode === 'boss') {
@@ -1081,6 +1230,10 @@
             const idx = bgmStep % GRAMMAR_MEL.length;
             if (GRAMMAR_MEL[idx]) playTone(GRAMMAR_MEL[idx], 0.18, 'sine', 0.055, 0, true);
             if (GRAMMAR_BAS[idx]) playTone(GRAMMAR_BAS[idx], 0.19, 'triangle', 0.05, 0, true);
+          } else if (currentBgmMode === 'listening') {
+            const idx = bgmStep % LISTENING_MEL.length;
+            if (LISTENING_MEL[idx]) playTone(LISTENING_MEL[idx], 0.19, 'sine', 0.04, 0, true);
+            if (LISTENING_BAS[idx]) playTone(LISTENING_BAS[idx], 0.21, 'triangle', 0.035, 0, true);
           } else {
             const idx = bgmStep % VOCAB_MEL.length;
             if (VOCAB_MEL[idx]) playTone(VOCAB_MEL[idx], 0.16, 'square', 0.03, 0, true);
@@ -1119,7 +1272,7 @@
       // ==========================================
       let fallbackAudio = null;
 
-      function speakWord(text) {
+      function speakWord(text, rate = 0.9) {
         const label = document.getElementById('pronounceLabel');
         if (label) label.textContent = '播放中...';
         const resetLabel = () => {
@@ -1133,7 +1286,7 @@
             window.speechSynthesis.cancel();
             const utter = new SpeechSynthesisUtterance(text);
             utter.lang = 'en-US';
-            utter.rate = 0.9;
+            utter.rate = rate;
             const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
             if (enVoice) utter.voice = enVoice;
             let ended = false;
@@ -1338,7 +1491,17 @@
         state.isBossFight = false;
 
         let pool = [];
-        if (islandKey === 'grammar') {
+        if (islandKey === 'listening') {
+          if (unitKey === 'l_all') {
+            const allL = Object.values(LISTENING_BANKS).flat();
+            pool = [...allL].sort(() => Math.random() - 0.5).slice(0, 15);
+            state.bossRequiredHits = 5;
+          } else {
+            const bank = LISTENING_BANKS[unitKey] || LISTENING_BANKS.l_u1;
+            pool = [...bank].sort(() => Math.random() - 0.5);
+            state.bossRequiredHits = 3;
+          }
+        } else if (islandKey === 'grammar') {
           let bank = GRAMMAR_UNIT5_LIST;
           if (unitKey === 'g_unit6') bank = GRAMMAR_UNIT6_LIST;
           else if (unitKey !== 'g_unit5' && GRAMMAR_OTHER_BANKS[unitKey]) bank = GRAMMAR_OTHER_BANKS[unitKey];
@@ -1371,7 +1534,11 @@
         document.getElementById('bossBanner').classList.add('hidden');
 
         const stageBadge = document.getElementById('stageTitleBadge');
-        if (islandKey === 'grammar') {
+        if (islandKey === 'listening') {
+          const lMeta = LISTENING_UNITS.find(l => l.key === unitKey);
+          stageBadge.textContent = lMeta ? `🎧 聽力島 · ${lMeta.title}` : '🎧 聽力島 · 全挑戰';
+          stageBadge.className = 'ml-1.5 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-500/60 text-[11px] font-semibold text-emerald-300';
+        } else if (islandKey === 'grammar') {
           const gMeta = GRAMMAR_LESSONS.find(l => l.key === unitKey);
           stageBadge.textContent = gMeta ? `🌋 文法島 · ${gMeta.title}` : '🌋 文法島';
           stageBadge.className = 'ml-1.5 px-2 py-0.5 rounded bg-orange-950 border border-orange-500/60 text-[11px] font-semibold text-orange-300';
@@ -1382,9 +1549,27 @@
           stageBadge.className = 'ml-1.5 px-2 py-0.5 rounded bg-slate-900 border border-slate-600 text-[11px] font-semibold text-sky-300';
         }
 
-        setBGMMode(islandKey === 'grammar' ? 'grammar' : 'vocab');
+        setBGMMode(islandKey === 'grammar' ? 'grammar' : islandKey === 'listening' ? 'listening' : 'vocab');
         resizeCanvas();
         beginWalkingToNextEnemy();
+      }
+
+      function renderListeningUnits() {
+        const grid = document.getElementById('listeningUnitGrid');
+        if (!grid) return;
+        const unitCards = LISTENING_UNITS.map(u => `
+          <button type="button" data-island="listening" data-unit="${u.key}" class="stage-start-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/40 hover:border-emerald-300 transition">
+            <div class="font-extrabold text-sm text-emerald-200">${u.title}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${u.desc}</div>
+          </button>
+        `).join('');
+        const allCard = `
+          <button type="button" data-island="listening" data-unit="l_all" class="stage-start-btn sm:col-span-2 lg:col-span-3 text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-teal-400/50 hover:border-teal-300 transition">
+            <div class="font-extrabold text-sm text-teal-200">🌟 聽力島全挑戰（U1–U12 隨機 15 題）</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">綜合聽力理解測驗（魔王連對 5 題）</div>
+          </button>
+        `;
+        grid.innerHTML = unitCards + allCard;
       }
 
       function openWorldMap() {
@@ -1404,6 +1589,7 @@
         document.getElementById('mapPlayerInfo').textContent = `目前出戰：${cls.icon} ${cur.name} (${cls.label} · LV.${cs.level} · ${cs.totalExp} EXP)`;
         initOrResize3DMap();
         renderGrammarLessons();
+        renderListeningUnits();
         selectMapIsland(selectedMapIsland);
       }
 
@@ -1428,8 +1614,9 @@
         state.enemyX = 1.18;
 
         const isGrammar = state.island === 'grammar';
-        const enemyPool = isGrammar ? GRAMMAR_ENEMIES : VOCAB_ENEMIES;
-        const bossTmpl = isGrammar ? GRAMMAR_BOSS : VOCAB_BOSS;
+        const isListening = state.island === 'listening';
+        const enemyPool = isListening ? LISTENING_ENEMIES : isGrammar ? GRAMMAR_ENEMIES : VOCAB_ENEMIES;
+        const bossTmpl = isListening ? LISTENING_BOSS : isGrammar ? GRAMMAR_BOSS : VOCAB_BOSS;
 
         if (state.wordDeck.length <= state.bossRequiredHits) {
           state.isBossFight = true;
@@ -1440,7 +1627,7 @@
         } else {
           state.isBossFight = false;
           state.currentEnemy = enemyPool[state.clearedMonsters % enemyPool.length];
-          setBGMMode(isGrammar ? 'grammar' : 'vocab');
+          setBGMMode(state.island === 'grammar' ? 'grammar' : state.island === 'listening' ? 'listening' : 'vocab');
         }
 
         state.currentItem = state.wordDeck.pop();
@@ -1497,7 +1684,7 @@
         if (!state.currentItem.choiceMode && state.island !== 'vocab') {
           document.getElementById('wordInput').focus();
         }
-        if (document.getElementById('autoSpeakToggle').checked) {
+        if (document.getElementById('autoSpeakToggle').checked || state.island === 'listening') {
           speakWord(state.currentItem.speak || state.currentItem.word);
         }
       }
@@ -1564,7 +1751,7 @@
         const isTileVocab = !isChoice && state.island === 'vocab';
         const opts = item.choices ? [...item.choices].sort(() => Math.random() - 0.5) : ['a', 'an', 'some'];
         document.getElementById('wordLengthHint').textContent = isChoice
-          ? (item.choices ? '選擇正確複數' : '選擇 a / an / some')
+          ? (state.island === 'listening' ? '聽語音四選一' : item.choices ? '選擇正確答案' : '選擇 a / an / some')
           : `${item.word.length} 個字母`;
 
         const choiceRow = document.getElementById('choiceRow');
@@ -1591,7 +1778,8 @@
           });
         }
 
-        if (state.island === 'grammar') {
+        document.getElementById('btnSlowSpeak').classList.toggle('hidden', state.island !== 'listening');
+        if (state.island === 'grammar' || state.island === 'listening') {
           document.getElementById('chinesePrompt').textContent = item.prompt;
           const subEl = document.getElementById('subPrompt');
           subEl.textContent = item.sub;
@@ -1612,6 +1800,7 @@
         document.getElementById('wordInput').disabled = !enabled;
         document.getElementById('btnAttack').disabled = !enabled;
         document.getElementById('btnPronounce').disabled = !enabled;
+        document.getElementById('btnSlowSpeak').disabled = !enabled;
         document.getElementById('btnTileBackspace').disabled = !enabled;
         document.getElementById('btnTileClear').disabled = !enabled;
         document.querySelectorAll('.choice-opt-btn').forEach(btn => { btn.disabled = !enabled; });
@@ -1698,7 +1887,7 @@
             setTimeout(() => {
               sfxDefeat();
               state.heroOffsetX = 0;
-              setBGMMode(state.island === 'grammar' ? 'grammar' : 'vocab');
+              setBGMMode(state.island === 'grammar' ? 'grammar' : state.island === 'listening' ? 'listening' : 'vocab');
               const didLevelUp = gainExp(gainedExp);
               setTimeout(() => {
                 if (!didLevelUp) triggerStageClear();
@@ -1757,7 +1946,7 @@
             if (state.mistakes > 3 || state.hp <= 0) {
               state.phase = 'gameover';
               setBattleControlsEnabled(false);
-              setBGMMode(state.island === 'grammar' ? 'grammar' : 'vocab');
+              setBGMMode(state.island === 'grammar' ? 'grammar' : state.island === 'listening' ? 'listening' : 'vocab');
               setBattleMessage(`答案錯誤（「${guess}」）！失誤超過 3 次，勇者倒下了…`, 'error');
               document.getElementById('gameOverModal').classList.remove('hidden');
             } else {
@@ -1806,13 +1995,15 @@
         state.phase = 'clear';
         setBattleControlsEnabled(false);
         document.getElementById('bossBanner').classList.add('hidden');
-        setBGMMode(state.island === 'grammar' ? 'grammar' : 'vocab');
+        setBGMMode(state.island === 'grammar' ? 'grammar' : state.island === 'listening' ? 'listening' : 'vocab');
         sfxLevelUp();
 
         const vLabels = { unit1: '🏝️ 單字島 Unit 1', unit2: '🏝️ 單字島 Unit 2', unit3: '🏝️ 單字島 Unit 3', unit4: '🏝️ 單字島 Unit 4', unit5: '🏝️ 單字島 Unit 5', unit6: '🏝️ 單字島 Unit 6', unit7: '🏝️ 單字島 Unit 7' };
-        const stageLabel = state.island === 'grammar'
-          ? ((GRAMMAR_LESSONS.find(l => l.key === state.unit) || {}).title ? `🌋 文法島 ${GRAMMAR_LESSONS.find(l => l.key === state.unit).title}` : '🌋 文法島')
-          : (vLabels[state.unit] || '🏝️ 單字島全挑戰');
+        const stageLabel = state.island === 'listening'
+          ? ((LISTENING_UNITS.find(l => l.key === state.unit) || {}).title ? `🎧 聽力島 ${LISTENING_UNITS.find(l => l.key === state.unit).title}` : '🎧 聽力島全挑戰')
+          : state.island === 'grammar'
+            ? ((GRAMMAR_LESSONS.find(l => l.key === state.unit) || {}).title ? `🌋 文法島 ${GRAMMAR_LESSONS.find(l => l.key === state.unit).title}` : '🌋 文法島')
+            : (vLabels[state.unit] || '🏝️ 單字島全挑戰');
 
         document.getElementById('clearTitle').textContent = `${stageLabel} 突破！`;
         document.getElementById('clearDesc').textContent = `${p.name} 成功擊敗了關底大魔王！`;
@@ -2460,6 +2651,7 @@
         if (state.screen === 'game') {
           const groundY = ch - 36;
           const isGrammar = state.island === 'grammar';
+          const isListening = state.island === 'listening';
 
           if (state.phase === 'walking') {
             state.scrollX += 3.2;
@@ -2479,6 +2671,9 @@
           if (state.isBossFight) {
             grad.addColorStop(0, '#450a0a');
             grad.addColorStop(1, '#1e1b4b');
+          } else if (isListening) {
+            grad.addColorStop(0, '#022c22');
+            grad.addColorStop(1, '#0f766e');
           } else if (isGrammar) {
             grad.addColorStop(0, '#431407');
             grad.addColorStop(1, '#9a3412');
@@ -2679,16 +2874,22 @@
 
         const tabV = document.getElementById('tabBookVocab');
         const tabG = document.getElementById('tabBookGrammar');
+        const tabL = document.getElementById('tabBookListening');
         tabV.className = `px-2.5 py-1 rounded-lg text-xs font-bold ${bookTab === 'vocab' ? 'bg-sky-600 text-white' : 'bg-slate-700 text-slate-300'}`;
         tabG.className = `px-2.5 py-1 rounded-lg text-xs font-bold ${bookTab === 'grammar' ? 'bg-orange-600 text-white' : 'bg-slate-700 text-slate-300'}`;
+        tabL.className = `px-2.5 py-1 rounded-lg text-xs font-bold ${bookTab === 'listening' ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-300'}`;
 
-        const items = bookTab === 'grammar' ? [...GRAMMAR_OTHER_BANKS.g_l1, ...GRAMMAR_OTHER_BANKS.g_l2, ...GRAMMAR_OTHER_BANKS.g_l3, ...GRAMMAR_OTHER_BANKS.g_l4, ...GRAMMAR_UNIT5_LIST, ...GRAMMAR_UNIT6_LIST, ...GRAMMAR_OTHER_BANKS.g_l7, ...GRAMMAR_OTHER_BANKS.g_l8, ...GRAMMAR_OTHER_BANKS.g_l9, ...GRAMMAR_OTHER_BANKS.g_l10, ...GRAMMAR_OTHER_BANKS.g_l11, ...GRAMMAR_OTHER_BANKS.g_l12, ...GRAMMAR_OTHER_BANKS.g_l13, ...GRAMMAR_OTHER_BANKS.g_l14, ...GRAMMAR_OTHER_BANKS.g_l15, ...GRAMMAR_OTHER_BANKS.g_l16, ...GRAMMAR_OTHER_BANKS.g_l17, ...GRAMMAR_OTHER_BANKS.g_l18, ...GRAMMAR_OTHER_BANKS.g_l19, ...GRAMMAR_OTHER_BANKS.g_l20] : VOCAB_LIST;
+        const items = bookTab === 'listening'
+          ? Object.values(LISTENING_BANKS).flat()
+          : bookTab === 'grammar'
+            ? [...GRAMMAR_OTHER_BANKS.g_l1, ...GRAMMAR_OTHER_BANKS.g_l2, ...GRAMMAR_OTHER_BANKS.g_l3, ...GRAMMAR_OTHER_BANKS.g_l4, ...GRAMMAR_UNIT5_LIST, ...GRAMMAR_UNIT6_LIST, ...GRAMMAR_OTHER_BANKS.g_l7, ...GRAMMAR_OTHER_BANKS.g_l8, ...GRAMMAR_OTHER_BANKS.g_l9, ...GRAMMAR_OTHER_BANKS.g_l10, ...GRAMMAR_OTHER_BANKS.g_l11, ...GRAMMAR_OTHER_BANKS.g_l12, ...GRAMMAR_OTHER_BANKS.g_l13, ...GRAMMAR_OTHER_BANKS.g_l14, ...GRAMMAR_OTHER_BANKS.g_l15, ...GRAMMAR_OTHER_BANKS.g_l16, ...GRAMMAR_OTHER_BANKS.g_l17, ...GRAMMAR_OTHER_BANKS.g_l18, ...GRAMMAR_OTHER_BANKS.g_l19, ...GRAMMAR_OTHER_BANKS.g_l20]
+            : VOCAB_LIST;
         items.forEach(item => {
           const count = p.mastery[item.id] || 0;
           const card = document.createElement('div');
           card.className = 'bg-slate-900/90 border border-slate-700 rounded-xl p-3 flex items-center justify-between gap-2';
-          const titleText = bookTab === 'grammar' ? `${item.prompt} → ${item.word}` : item.word;
-          const subText = bookTab === 'grammar' ? item.sub : item.zh;
+          const titleText = bookTab === 'listening' ? item.speak : (bookTab === 'grammar' ? `${item.prompt} → ${item.word}` : item.word);
+          const subText = bookTab === 'listening' ? `正解：${item.word}` : (bookTab === 'grammar' ? item.sub : item.zh);
           const speakText = item.speak || item.word;
           card.innerHTML = `
             <div class="min-w-0">
@@ -2705,7 +2906,7 @@
       }
 
       function openCompendium() {
-        bookTab = state.island === 'grammar' ? 'grammar' : 'vocab';
+        bookTab = state.island === 'listening' ? 'listening' : state.island === 'grammar' ? 'grammar' : 'vocab';
         renderBookList();
         document.getElementById('bookModal').classList.remove('hidden');
       }
@@ -2975,8 +3176,10 @@
       });
 
       document.getElementById('btnPronounce').addEventListener('click', () => {
-        if (state.currentItem) speakWord(state.currentItem.speak || state.currentItem.word);
-        document.getElementById('wordInput').focus();
+        if (state.currentItem) speakWord(state.currentItem.speak || state.currentItem.word, 0.9);
+      });
+      document.getElementById('btnSlowSpeak').addEventListener('click', () => {
+        if (state.currentItem) speakWord(state.currentItem.speak || state.currentItem.word, 0.62);
       });
 
       document.getElementById('btnRestartTop').addEventListener('click', () => startStage(state.island, state.unit));
@@ -3062,6 +3265,7 @@
       document.getElementById('btnBook').addEventListener('click', openCompendium);
       document.getElementById('tabBookVocab').addEventListener('click', () => { bookTab = 'vocab'; renderBookList(); });
       document.getElementById('tabBookGrammar').addEventListener('click', () => { bookTab = 'grammar'; renderBookList(); });
+      document.getElementById('tabBookListening').addEventListener('click', () => { bookTab = 'listening'; renderBookList(); });
       document.getElementById('btnCloseBook').addEventListener('click', () => {
         document.getElementById('bookModal').classList.add('hidden');
       });
@@ -3075,7 +3279,7 @@
       // ==========================================
       let selectedMapIsland = 'vocab';
       let map3dInited = false;
-      let mapScene, mapCamera, mapRenderer, mapOcean, vocabGroup, grammarGroup, hero3dGroup, mapBeaconV, mapBeaconG;
+      let mapScene, mapCamera, mapRenderer, mapOcean, vocabGroup, grammarGroup, listeningGroup, hero3dGroup, mapBeaconV, mapBeaconG, mapBeaconL;
       let mapTargetCamX = -2.2;
       let mapOrbitAngle = 0;
       let isDraggingMap = false;
@@ -3085,21 +3289,23 @@
         selectedMapIsland = island;
         const pV = document.getElementById('islandPanelVocab');
         const pG = document.getElementById('islandPanelGrammar');
+        const pL = document.getElementById('islandPanelListening');
         const bV = document.getElementById('btnFocusVocab');
         const bG = document.getElementById('btnFocusGrammar');
-        if (island === 'grammar') {
-          pV.classList.add('hidden');
-          pG.classList.remove('hidden');
-          bV.className = 'px-4 py-2 rounded-xl bg-slate-900/85 hover:bg-sky-600/90 border-2 border-sky-500/50 text-sky-200 font-black text-xs sm:text-sm shadow-lg backdrop-blur transition';
-          bG.className = 'px-4 py-2 rounded-xl bg-orange-600/95 hover:bg-orange-500 border-2 border-amber-300 text-white font-black text-xs sm:text-sm shadow-lg backdrop-blur transition';
-          mapTargetCamX = 2.4;
-        } else {
-          pG.classList.add('hidden');
-          pV.classList.remove('hidden');
-          bV.className = 'px-4 py-2 rounded-xl bg-sky-600/95 hover:bg-sky-500 border-2 border-sky-300 text-white font-black text-xs sm:text-sm shadow-lg backdrop-blur transition';
-          bG.className = 'px-4 py-2 rounded-xl bg-slate-900/85 hover:bg-orange-600/90 border-2 border-orange-500/50 text-orange-200 font-black text-xs sm:text-sm shadow-lg backdrop-blur transition';
-          mapTargetCamX = -2.4;
-        }
+        const bL = document.getElementById('btnFocusListening');
+        pV.classList.toggle('hidden', island !== 'vocab');
+        pG.classList.toggle('hidden', island !== 'grammar');
+        pL.classList.toggle('hidden', island !== 'listening');
+        bV.className = island === 'vocab'
+          ? 'px-3.5 sm:px-4 py-2 rounded-xl bg-sky-600/95 hover:bg-sky-500 border-2 border-sky-300 text-white font-black text-xs sm:text-sm shadow-lg backdrop-blur transition'
+          : 'px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900/85 hover:bg-sky-600/90 border-2 border-sky-500/50 text-sky-200 font-black text-xs sm:text-sm shadow-lg backdrop-blur transition';
+        bG.className = island === 'grammar'
+          ? 'px-3.5 sm:px-4 py-2 rounded-xl bg-orange-600/95 hover:bg-orange-500 border-2 border-amber-300 text-white font-black text-xs sm:text-sm shadow-lg backdrop-blur transition'
+          : 'px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900/85 hover:bg-orange-600/90 border-2 border-orange-500/50 text-orange-200 font-black text-xs sm:text-sm shadow-lg backdrop-blur transition';
+        bL.className = island === 'listening'
+          ? 'px-3.5 sm:px-4 py-2 rounded-xl bg-emerald-600/95 hover:bg-emerald-500 border-2 border-emerald-200 text-white font-black text-xs sm:text-sm shadow-lg backdrop-blur transition'
+          : 'px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900/85 hover:bg-emerald-600/90 border-2 border-emerald-500/50 text-emerald-200 font-black text-xs sm:text-sm shadow-lg backdrop-blur transition';
+        mapTargetCamX = island === 'grammar' ? 2.4 : island === 'listening' ? 0 : -2.4;
       }
 
       function initOrResize3DMap() {
@@ -3193,6 +3399,25 @@
           grammarGroup.add(mapBeaconG);
           mapScene.add(grammarGroup);
 
+          // ---- Listening Island (Back Center: x = 0, z = -3.0) ----
+          listeningGroup = new THREE.Group();
+          listeningGroup.position.set(0, 0, -3.0);
+          const lBase = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.8, 0.52, 12), new THREE.MeshLambertMaterial({ color: 0x0f766e, flatShading: true }));
+          lBase.position.y = -0.08;
+          listeningGroup.add(lBase);
+          const lTop = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.2, 0.42, 12), new THREE.MeshLambertMaterial({ color: 0x10b981, flatShading: true }));
+          lTop.position.y = 0.3;
+          listeningGroup.add(lTop);
+          // Sound Ring Arch
+          const lArch = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.16, 8, 20, Math.PI), new THREE.MeshPhongMaterial({ color: 0x5eead4, emissive: 0x0d9488 }));
+          lArch.position.set(0, 0.75, -0.15);
+          listeningGroup.add(lArch);
+          // Floating Emerald Crystal Beacon
+          mapBeaconL = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), new THREE.MeshPhongMaterial({ color: 0x34d399, emissive: 0x059669 }));
+          mapBeaconL.position.set(0, 2.55, 0.1);
+          listeningGroup.add(mapBeaconL);
+          mapScene.add(listeningGroup);
+
           // ---- 3D Hero Marker ----
           hero3dGroup = new THREE.Group();
           const hBody = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.5, 0.28), new THREE.MeshLambertMaterial({ color: 0x3b82f6 }));
@@ -3227,6 +3452,8 @@
               selectMapIsland('vocab');
             } else if (raycaster.intersectObjects(grammarGroup.children, true).length > 0) {
               selectMapIsland('grammar');
+            } else if (raycaster.intersectObjects(listeningGroup.children, true).length > 0) {
+              selectMapIsland('listening');
             }
           });
 
@@ -3237,10 +3464,16 @@
               mapBeaconV.position.y = 2.8 + Math.sin(now * 1.4) * 0.16;
               mapBeaconG.rotation.y -= 0.03;
               mapBeaconG.position.y = 2.8 + Math.cos(now * 1.4) * 0.16;
+              if (mapBeaconL) {
+                mapBeaconL.rotation.y += 0.035;
+                mapBeaconL.position.y = 2.55 + Math.sin(now * 1.8) * 0.16;
+              }
 
               // Move 3D hero marker to selected island
-              const targetHeroX = selectedMapIsland === 'grammar' ? 3.4 : -3.4;
+              const targetHeroX = selectedMapIsland === 'grammar' ? 3.4 : selectedMapIsland === 'listening' ? 0 : -3.4;
+              const targetHeroZ = selectedMapIsland === 'listening' ? -1.8 : 1.2;
               hero3dGroup.position.x += (targetHeroX - hero3dGroup.position.x) * 0.12;
+              hero3dGroup.position.z += (targetHeroZ - hero3dGroup.position.z) * 0.12;
               hero3dGroup.position.y = 0.15 + Math.abs(Math.sin(now * 2.2)) * 0.15;
 
               // Smooth camera pan + slight orbit
@@ -3271,6 +3504,7 @@
       });
       document.getElementById('btnFocusVocab').addEventListener('click', () => selectMapIsland('vocab'));
       document.getElementById('btnFocusGrammar').addEventListener('click', () => selectMapIsland('grammar'));
+      document.getElementById('btnFocusListening').addEventListener('click', () => selectMapIsland('listening'));
 
       window.addEventListener('resize', () => {
         resizeCanvas();
